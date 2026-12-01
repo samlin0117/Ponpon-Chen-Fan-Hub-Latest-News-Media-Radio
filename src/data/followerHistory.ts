@@ -76,9 +76,9 @@ export const followerHistory: FollowerDataPoint[] = [
     followers: 69605,
     link: 'https://www.youtube.com/shorts/Mywmi_c1R9Q',
     note: {
-      zh: 'Ponpon 上傳與 YELLOW 黃宣合演〈獨上C樓〉的吉他 Solo 短影音，當天單日新增 5,002 位追蹤者，創下單日追蹤人數最高紀錄。',
-      en: 'Ponpon posted a short of her guitar solo on "獨上C樓", performed with YELLOW 黃宣. She gained 5,002 followers that day — her biggest single-day jump on record.',
-      ja: 'Ponpon が YELLOW 黃宣と共演した「獨上C樓」でのギターソロのショート動画を投稿。この日だけで 5,002 人のフォロワーが増え、1 日の増加数として過去最高を記録。',
+      zh: 'Ponpon 上傳與 YELLOW 黃宣合演〈獨上C樓〉的吉他 Solo 短影音，當天單日新增 5,002 位追蹤者，創下單日追蹤人數最高紀錄；11 月整月新增 13,333 位追蹤者，也創下單月新高。',
+      en: 'Ponpon posted a short of her guitar solo on "獨上C樓", performed with YELLOW 黃宣. She gained 5,002 followers that day — her biggest single-day jump on record — and 13,333 over November, a new monthly high.',
+      ja: 'Ponpon が YELLOW 黃宣と共演した「獨上C樓」でのギターソロのショート動画を投稿。この日だけで 5,002 人のフォロワーが増え、1 日の増加数として過去最高を記録。11 月全体でも 13,333 人増と、月間でも過去最高を更新。',
     },
   },
   { date: '2026-11-30', followers: 74992 },
