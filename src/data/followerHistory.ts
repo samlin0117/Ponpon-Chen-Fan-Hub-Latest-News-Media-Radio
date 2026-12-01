@@ -71,6 +71,17 @@ export const followerHistory: FollowerDataPoint[] = [
     },
   },
   { date: '2026-10-31', followers: 61659 },
+  {
+    date: '2026-11-15',
+    followers: 69605,
+    link: 'https://www.youtube.com/shorts/Mywmi_c1R9Q',
+    note: {
+      zh: 'Ponpon 上傳與 YELLOW 黃宣合演〈獨上C樓〉的吉他 Solo 短影音，當天單日新增 5,002 位追蹤者，創下單日追蹤人數最高紀錄。',
+      en: 'Ponpon posted a short of her guitar solo on "獨上C樓", performed with YELLOW 黃宣. She gained 5,002 followers that day — her biggest single-day jump on record.',
+      ja: 'Ponpon が YELLOW 黃宣と共演した「獨上C樓」でのギターソロのショート動画を投稿。この日だけで 5,002 人のフォロワーが増え、1 日の増加数として過去最高を記録。',
+    },
+  },
+  { date: '2026-11-30', followers: 74992 },
 ];
 
 // 單日新增追蹤人數的最高紀錄（看 Social Blade 每日表格的 Followers 欄）。
@@ -80,7 +91,7 @@ export const followerDayRecord = { date: '2026-11-15', gain: 5002 };
 export const followerProfile = {
   handle: 'ponponofficial_',
   url: 'https://www.instagram.com/ponponofficial_/',
-  following: 946,
-  posts: 125,
-  lastUpdated: '2026-10-31',
+  following: 947,
+  posts: 131,
+  lastUpdated: '2026-11-30',
 };
