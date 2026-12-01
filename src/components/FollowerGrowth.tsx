@@ -182,6 +182,12 @@ const FollowerGrowth: React.FC = () => {
     return dt.toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
   };
 
+  const fmtFullMonth = (key: string) =>
+    new Date(`${key}-01T00:00:00Z`).toLocaleDateString(locale, { year: 'numeric', month: 'long', timeZone: 'UTC' });
+
+  // 單月新增最高紀錄：直接從月底資料算出當月新增最多的那個月，不用手動維護
+  const monthRecord = months.reduce((best, m) => (m.gain > best.gain ? m : best), months[0]);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -224,6 +230,15 @@ const FollowerGrowth: React.FC = () => {
               +{nf.format(followerDayRecord.gain)}
             </div>
             <div className="text-xs text-gray-500 mt-2 uppercase tracking-widest">{fmtFullDate(followerDayRecord.date)}</div>
+
+            <div className="flex items-center gap-1.5 sm:justify-end text-xs text-gold-light/80 uppercase tracking-widest mb-2 mt-5">
+              <Trophy className="w-3.5 h-3.5" />
+              {tr.monthRecord || 'Most followers gained in one month'}
+            </div>
+            <div className="text-3xl md:text-4xl font-serif text-emerald-400 leading-none">
+              +{nf.format(monthRecord.gain)}
+            </div>
+            <div className="text-xs text-gray-500 mt-2 uppercase tracking-widest">{fmtFullMonth(monthRecord.key)}</div>
           </div>
         </div>
 
