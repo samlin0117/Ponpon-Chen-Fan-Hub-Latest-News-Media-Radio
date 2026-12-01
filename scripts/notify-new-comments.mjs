@@ -1,0 +1,64 @@
+/**
+ * 留言板新留言的 Telegram 通知，由 .github/workflows/comment-notify.yml 定時執行。
+ *
+ * 為什麼不在網頁裡直接發：瀏覽器端的程式碼任何人都看得到，機器人密鑰放進網頁就等於公開
+ * （VITE_ 開頭的變數會在建置時直接寫進 JS）。改由 GitHub Actions 在伺服器端讀 Firebase
+ * 留言、發 Telegram，密鑰只存在 GitHub Secrets。
+ *
+ * 狀態：STATE_FILE 記錄「已通知過的最新一筆留言 key」。Firebase 用 POST 新增留言時，key 由
+ * 伺服器依時間產生、可直接依字串排序，比留言裡由瀏覽器自己填的 timestamp 可靠。
+ * 沒有狀態檔（第一次執行，或 GitHub 快取過期）時只記下目前最新的 key，不補發舊留言。
+ */
+import { readFile, writeFile, mkdir, appendFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
+
+const COMMENTS_URL = process.env.COMMENTS_URL || 'https://ponpon-fans-default-rtdb.firebaseio.com/comments.json';
+const TELEGRAM_API = process.env.TELEGRAM_API || 'https://api.telegram.org';
+const STATE_FILE = process.env.STATE_FILE || '.comment-notify/last-key.txt';
+const token = process.env.TELEGRAM_BOT_TOKEN;
+const chatId = process.env.TELEGRAM_CHAT_ID;
+
+// 告訴 workflow 狀態有沒有變、最新的 key 是什麼，變了才存快取
+const saveState = async (key) => {
+  await mkdir(dirname(STATE_FILE), { recursive: true });
+  await writeFile(STATE_FILE, key + '\n');
+  if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `changed=true\nlast_key=${key}\n`);
+};
+
+if (!token || !chatId) {
+  console.log('Telegram secrets are not set; skipping.');
+  process.exit(0);
+}
+
+const res = await fetch(COMMENTS_URL);
+if (!res.ok) throw new Error(`Firebase responded ${res.status}`);
+const data = (await res.json()) || {};
+const keys = Object.keys(data).sort();
+if (keys.length === 0) {
+  console.log('No comments yet.');
+  process.exit(0);
+}
+
+const lastKey = (await readFile(STATE_FILE, 'utf8').catch(() => '')).trim();
+if (!lastKey) {
+  await saveState(keys[keys.length - 1]);
+  console.log('No saved state; starting from the newest comment without sending old ones.');
+  process.exit(0);
+}
+
+const fresh = keys.filter((k) => k > lastKey);
+for (const key of fresh) {
+  const c = data[key] || {};
+  // 網頁上有字數限制，但直接打 Firebase 可以繞過，這裡再截一次，避免超過 Telegram 的 4096 字上限
+  const text = `🎉 粉絲網站有新留言囉！\n\n👤 暱稱：${String(c.name ?? '').slice(0, 100)}\n💬 內容：${String(c.content ?? '').slice(0, 1500)}`;
+  const tg = await fetch(`${TELEGRAM_API}/bot${token}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: chatId, text }),
+  });
+  // 錯誤訊息不帶網址，避免把密鑰印進 log
+  if (!tg.ok) throw new Error(`Telegram responded ${tg.status} for comment ${key}`);
+  // 每發一則就存一次，後面失敗時重跑不會重複通知前面的
+  await saveState(key);
+}
+console.log(`Sent ${fresh.length} notification(s).`);

@@ -1,0 +1,48 @@
+name: Notify new guestbook comments
+
+# 每 10 分鐘檢查一次留言板，有新留言就用 Telegram 通知（細節見 scripts/notify-new-comments.mjs）。
+# 機器人密鑰只在這裡（GitHub 伺服器端）使用，不會進到網站的 JS。
+# 密鑰優先讀 TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID，還沒建立時沿用舊的 VITE_ 開頭名稱。
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: comment-notify
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Restore last notified comment
+        uses: actions/cache/restore@v4
+        with:
+          path: .comment-notify
+          key: comment-notify-
+          restore-keys: comment-notify-
+      - name: Send notifications
+        id: notify
+        run: node scripts/notify-new-comments.mjs
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.VITE_TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || secrets.VITE_TELEGRAM_CHAT_ID }}
+      - name: Remember last notified comment
+        if: steps.notify.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .comment-notify
+          key: comment-notify-${{ steps.notify.outputs.last_key }}

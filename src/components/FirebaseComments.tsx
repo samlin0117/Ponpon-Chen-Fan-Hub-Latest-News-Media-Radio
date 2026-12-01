@@ -81,14 +81,8 @@ const FirebaseComments: React.FC<FirebaseCommentsProps> = ({ lang, t }) => {
         body: JSON.stringify(newComment)
       });
 
-      // Send Telegram notification (Use GET to avoid CORS preflight issues in browsers)
-      const botToken = import.meta.env.VITE_TELEGRAM_BOT_TOKEN;
-      const chatId = import.meta.env.VITE_TELEGRAM_CHAT_ID;
-      if (botToken && chatId) {
-        const text = `🎉 粉絲網站有新留言囉！\n\n👤 暱稱：${newComment.name}\n💬 內容：${newComment.content}`;
-        const tgUrl = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(text)}`;
-        fetch(tgUrl, { method: 'GET' }).catch(err => console.error('TG error', err));
-      }
+      // 新留言的 Telegram 通知改由 GitHub Actions 定時發送（.github/workflows/comment-notify.yml），
+      // 機器人密鑰不能放在網頁裡，否則任何訪客都看得到。
 
       setName('');
       setContent('');
