@@ -35,10 +35,18 @@ if (!token || !chatId) {
 // 只印字元數和機器人編號（冒號前的數字，不是機密），不印密鑰本身。
 const tokenShape = /^(\d+):[A-Za-z0-9_-]{30,}$/.exec(token);
 if (!tokenShape) {
+  const [idPart, ...rest] = token.split(':');
+  const secretPart = rest.join(':');
+  // 不屬於密鑰的符號（引號、括號、句點…）印出來不會洩漏密鑰，可以直接看出多貼了什麼
+  const stray = [...new Set(token.replace(/[A-Za-z0-9_\-:]/g, ''))].join(' ');
   const problems = [
     !token.includes(':') && 'no ":" (a full-width "：" does not count)',
+    rest.length > 1 && `${rest.length} ":" instead of 1`,
+    token.includes(':') && !/^\d+$/.test(idPart) && `${idPart.length} characters before ":" are not all digits`,
+    token.includes(':') && `${idPart.length} characters before ":" and ${secretPart.length} after (BotFather gives about 10 and 35)`,
     /[^\x21-\x7e]/.test(token) && 'spaces or non-ASCII characters inside',
     /^bot/i.test(token) && 'starts with "bot" (paste only the token)',
+    stray && `characters that never appear in a token: ${JSON.stringify(stray)}`,
   ].filter(Boolean);
   throw new Error(`TELEGRAM_BOT_TOKEN is not in the <bot id>:<secret> format BotFather gives (${token.length} characters${problems.length ? '; ' + problems.join('; ') : ''}).`);
 }
