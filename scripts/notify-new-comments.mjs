@@ -15,8 +15,9 @@ import { dirname } from 'node:path';
 const COMMENTS_URL = process.env.COMMENTS_URL || 'https://ponpon-fans-default-rtdb.firebaseio.com/comments.json';
 const TELEGRAM_API = process.env.TELEGRAM_API || 'https://api.telegram.org';
 const STATE_FILE = process.env.STATE_FILE || '.comment-notify/last-key.txt';
-const token = process.env.TELEGRAM_BOT_TOKEN;
-const chatId = process.env.TELEGRAM_CHAT_ID;
+// 貼進 GitHub Secrets 時常不小心帶到前後空白，空白會讓 Telegram 回 404
+const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
 
 // 告訴 workflow 狀態有沒有變、最新的 key 是什麼，變了才存快取
 const saveState = async (key) => {
@@ -56,8 +57,11 @@ for (const key of fresh) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: chatId, text }),
   });
-  // 錯誤訊息不帶網址，避免把密鑰印進 log
-  if (!tg.ok) throw new Error(`Telegram responded ${tg.status} for comment ${key}`);
+  // 錯誤訊息不帶網址，避免把密鑰印進 log；Telegram 的 description（例如 Unauthorized、chat not found）不含密鑰
+  if (!tg.ok) {
+    const description = await tg.json().then((b) => b.description, () => '');
+    throw new Error(`Telegram responded ${tg.status}${description ? ` (${description})` : ''} for comment ${key}`);
+  }
   // 每發一則就存一次，後面失敗時重跑不會重複通知前面的
   await saveState(key);
 }
