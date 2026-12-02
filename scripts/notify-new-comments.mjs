@@ -31,6 +31,19 @@ if (!token || !chatId) {
   process.exit(0);
 }
 
+// 格式不對時 Telegram 只會回 404 Not Found，這裡先檢查並說明哪裡不對。
+// 只印字元數和機器人編號（冒號前的數字，不是機密），不印密鑰本身。
+const tokenShape = /^(\d+):[A-Za-z0-9_-]{30,}$/.exec(token);
+if (!tokenShape) {
+  const problems = [
+    !token.includes(':') && 'no ":" (a full-width "：" does not count)',
+    /[^\x21-\x7e]/.test(token) && 'spaces or non-ASCII characters inside',
+    /^bot/i.test(token) && 'starts with "bot" (paste only the token)',
+  ].filter(Boolean);
+  throw new Error(`TELEGRAM_BOT_TOKEN is not in the <bot id>:<secret> format BotFather gives (${token.length} characters${problems.length ? '; ' + problems.join('; ') : ''}).`);
+}
+console.log(`Using bot ${tokenShape[1]}.`);
+
 const res = await fetch(COMMENTS_URL);
 if (!res.ok) throw new Error(`Firebase responded ${res.status}`);
 const data = (await res.json()) || {};
