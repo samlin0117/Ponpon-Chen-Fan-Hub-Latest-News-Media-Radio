@@ -55,7 +55,7 @@ export default function VideoGroupCard({ name, videos }: { name: string; videos:
           <div className="absolute inset-0 bg-gold/5 -rotate-2 scale-95 rounded-2xl border border-gold/10 -z-10 group-hover:-rotate-3 transition-transform"></div>
           <div className="absolute inset-0 bg-gold/10 rotate-1 scale-[0.98] rounded-2xl border border-gold/10 -z-10 group-hover:rotate-2 transition-transform"></div>
 
-          <img 
+          <img loading="lazy" 
             src={mainVideo.thumbnailUrl || `https://img.youtube.com/vi/${mainVideo.embedUrl}/maxresdefault.jpg`} 
             alt={name}
             className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity"

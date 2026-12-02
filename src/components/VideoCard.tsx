@@ -103,10 +103,11 @@ function FbVideoPlayer({ video, isFbVertical }: { video: VideoInfo; isFbVertical
 // TikTok 官方 iframe 播放器 (player/v1)。
 // 之前用的是 blockquote + embed.js：桌機常常只剩黑畫面，手機則是自動靜音播放且無法解除靜音。
 // 改成官方播放器後，由使用者自己按播放（autoplay=0），聲音才不會被瀏覽器擋掉。
-function TikTokEmbed({ videoId }: { videoId: string }) {
+function TikTokEmbed({ videoId, title }: { videoId: string; title: string }) {
   return (
     <div className="w-full h-full flex justify-center items-center">
       <iframe
+        title={title}
         src={`https://www.tiktok.com/player/v1/${videoId}?autoplay=0&music_info=1&description=1&controls=1&volume_control=1&fullscreen_button=1`}
         className="h-full aspect-[9/16] max-w-full mx-auto"
         style={{ border: 'none' }}
@@ -184,13 +185,13 @@ export default function VideoCard({ video }: { video: VideoInfo; key?: any }) {
           {(video.platform === 'youtube' || video.platform === 'pbs') && (
             <>
               {video.thumbnailUrl ? (
-                <img
+                <img loading="lazy"
                   src={video.thumbnailUrl}
                   alt={localizedTitle}
                   className={`absolute inset-0 w-full h-full opacity-70 group-hover:opacity-90 transition-opacity ${video.category === 'p2' ? 'object-contain bg-black' : 'object-cover'}`}
                 />
               ) : (
-                <img
+                <img loading="lazy"
                   src={`https://img.youtube.com/vi/${video.embedUrl}/maxresdefault.jpg`}
                   onError={(e) => {
                     const target = e.currentTarget as HTMLImageElement;
@@ -219,13 +220,13 @@ export default function VideoCard({ video }: { video: VideoInfo; key?: any }) {
               這裡改成完整顯示封面（object-contain），兩側用同一張圖模糊後補滿 */}
           {video.platform === 'facebook' && video.thumbnailUrl && (
             <>
-              <img
+              <img loading="lazy"
                 src={video.thumbnailUrl}
                 alt=""
                 aria-hidden="true"
                 className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-60"
               />
-              <img
+              <img loading="lazy"
                 src={video.thumbnailUrl}
                 alt={localizedTitle}
                 className="relative w-full h-full object-contain opacity-90 group-hover:opacity-100 transition-opacity"
@@ -241,6 +242,7 @@ export default function VideoCard({ video }: { video: VideoInfo; key?: any }) {
           {video.platform === 'facebook' && !video.thumbnailUrl && (
             <div className="w-full h-full flex justify-center items-center overflow-hidden relative pointer-events-none bg-black">
               <iframe
+                title={localizedTitle}
                 src={video.embedUrl.replace(/width=\d+/, isFbVertical ? 'width=316' : 'width=350')}
                 className={isFbVertical ? "h-full aspect-[9/16]" : "w-full h-full"}
                 style={{ border: 'none', overflow: 'hidden' }}
@@ -258,7 +260,7 @@ export default function VideoCard({ video }: { video: VideoInfo; key?: any }) {
 
           {video.platform === 'instagram' && (
             <>
-              <img
+              <img loading="lazy"
                 src={video.thumbnailUrl || ''}
                 alt={localizedTitle}
                 className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-90 transition-opacity"
@@ -273,7 +275,7 @@ export default function VideoCard({ video }: { video: VideoInfo; key?: any }) {
 
           {video.platform === 'threads' && (
             <>
-              <img
+              <img loading="lazy"
                 src={video.thumbnailUrl || ''}
                 alt={localizedTitle}
                 className="absolute inset-0 w-full h-full object-contain bg-black opacity-70 group-hover:opacity-90 transition-opacity"
@@ -290,7 +292,7 @@ export default function VideoCard({ video }: { video: VideoInfo; key?: any }) {
             <>
               {video.thumbnailUrl ? (
                 // object-top：抖音多為直式影片，卡片是橫的，置中裁切會剛好切在畫面中段。
-                <img
+                <img loading="lazy"
                   src={video.thumbnailUrl}
                   alt={localizedTitle}
                   className="absolute inset-0 w-full h-full object-cover object-top opacity-70 group-hover:opacity-90 transition-opacity"
@@ -309,7 +311,7 @@ export default function VideoCard({ video }: { video: VideoInfo; key?: any }) {
           {video.platform === 'bilibili' && (
             <>
               {video.thumbnailUrl ? (
-                <img
+                <img loading="lazy"
                   src={video.thumbnailUrl}
                   alt={localizedTitle}
                   className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-90 transition-opacity"
@@ -328,7 +330,7 @@ export default function VideoCard({ video }: { video: VideoInfo; key?: any }) {
           {video.platform === 'tiktok' && (
             <>
               {video.thumbnailUrl ? (
-                <img
+                <img loading="lazy"
                   src={video.thumbnailUrl}
                   alt={localizedTitle}
                   className="absolute inset-0 w-full h-full object-cover object-top opacity-70 group-hover:opacity-90 transition-opacity"
@@ -412,6 +414,7 @@ export default function VideoCard({ video }: { video: VideoInfo; key?: any }) {
               video.startTime !== undefined
                 ? <FbVideoPlayer video={video} isFbVertical={isFbVertical} />
                 : <iframe
+                    title={localizedTitle}
                     src={`${video.embedUrl.replace(/width=\d+/, isFbVertical ? 'width=500' : 'width=550')}`}
                     // 橫式：FB 播放器最寬約 1024px 且內容貼齊上緣，用 16:9 的高度包住它，才會在視窗中垂直置中
                     className={isFbVertical ? "h-full aspect-[9/16] max-w-full mx-auto" : "w-full max-w-5xl aspect-video mx-auto"}
@@ -424,6 +427,7 @@ export default function VideoCard({ video }: { video: VideoInfo; key?: any }) {
             )}
             {video.platform === 'instagram' && (
               <iframe
+                title={localizedTitle}
                 src={`https://www.instagram.com/p/${video.embedUrl}/embed`}
                 className="w-full max-w-xl mx-auto"
                 style={{ border: 'none', overflow: 'hidden', minHeight: '500px', height: '100%' }}
@@ -433,12 +437,13 @@ export default function VideoCard({ video }: { video: VideoInfo; key?: any }) {
               ></iframe>
             )}
             {video.platform === 'tiktok' && (
-              <TikTokEmbed videoId={video.embedUrl} />
+              <TikTokEmbed videoId={video.embedUrl} title={localizedTitle} />
             )}
             {video.platform === 'douyin' && (
               // 抖音官方播放器：純 iframe，不需要外部 script，也不必登入。
               // 播放器本身是直式的，橫式影片會自動加上黑邊置中。
               <iframe
+                title={localizedTitle}
                 src={`https://open.douyin.com/player/video?vid=${video.embedUrl}&autoplay=0`}
                 className="w-full h-full"
                 style={{ border: 'none' }}

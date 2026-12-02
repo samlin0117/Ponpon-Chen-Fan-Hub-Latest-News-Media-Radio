@@ -73,7 +73,8 @@ function FbVideoPlayerMentor({ url, startTime, endTime, isVertical }: { url: str
 }
 
 const Mentors = () => {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
+  const playerTitle = lang === 'en' ? 'Video player' : lang === 'ja' ? '動画プレーヤー' : '影片播放器';
   const mentorsData = (t as any).mentors;
   const navigate = useNavigate();
 
@@ -314,6 +315,7 @@ const Mentors = () => {
               <div className={`relative w-full h-full bg-black ${!activeVideo.isVertical ? 'aspect-video' : ''}`}>
                 {activeVideo.type === 'youtube' ? (
                   <iframe
+                    title={playerTitle}
                     src={activeVideo.embedUrl || `https://www.youtube.com/embed/${activeVideo.videoId}?autoplay=1`}
                     className="absolute inset-0 w-full h-full border-0"
                     allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
@@ -323,6 +325,7 @@ const Mentors = () => {
                   ? <FbVideoPlayerMentor url={activeVideo.url} startTime={activeVideo.startTime} endTime={activeVideo.endTime} isVertical={activeVideo.isVertical} />
                   : (
                   <iframe
+                    title={playerTitle}
                     src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(activeVideo.url)}&show_text=false&width=560`}
                     className="absolute inset-0 w-full h-full border-0"
                     scrolling="no"

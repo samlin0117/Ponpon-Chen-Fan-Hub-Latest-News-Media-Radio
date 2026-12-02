@@ -38,7 +38,8 @@ interface Technique {
 }
 
 export default function SignatureTechniques() {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
+  const playerTitle = lang === 'en' ? 'Video player' : lang === 'ja' ? '動画プレーヤー' : '影片播放器';
   const sigT = (t as any)?.signature || {};
   
   const [activeSection, setActiveSection] = useState<string | null>(null);
@@ -277,7 +278,7 @@ export default function SignatureTechniques() {
                       <div key={mIdx} className="flex flex-col sm:flex-row gap-4 sm:gap-6 p-5 sm:p-6 rounded-2xl border border-white/5 bg-white/5 hover:bg-white/10 transition-colors">
                         <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden shrink-0 border-2 border-white/10">
                           {master.image ? (
-                            <img src={master.image} alt={master.name} className="w-full h-full object-cover grayscale opacity-80" />
+                            <img loading="lazy" src={master.image} alt={master.name} className="w-full h-full object-cover grayscale opacity-80" />
                           ) : (
                             <div className="w-full h-full bg-dark flex items-center justify-center">
                               <Star className="w-8 h-8 text-white/20" />
@@ -419,6 +420,7 @@ export default function SignatureTechniques() {
               </div>
               <div className="aspect-video w-full bg-black">
                 <iframe
+                  title={playerTitle}
                   src={activeVideoHref}
                   className="w-full h-full border-0"
                   allow="autoplay; encrypted-media; fullscreen"

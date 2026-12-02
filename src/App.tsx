@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Youtube, Instagram, Facebook, Globe, Music, Mic2, AtSign, Menu, X, Trophy, ArrowRight, Star, Disc3, Users, TrendingUp, ChevronDown } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import FirebaseComments from './components/FirebaseComments';
 import { videoList, VideoInfo } from './data/videos';
@@ -20,8 +20,8 @@ import { renderRichText } from './components/HoverImageLink';
 import { Language } from './locales';
 import { useTranslation } from './hooks/useTranslation';
 import { getBasename } from './i18n/route';
-import slide1Img from './assets/slide1.jpg';
-import slide2Img from './assets/slide2.jpg';
+import slide1Img from './assets/slide1.webp';
+import slide2Img from './assets/slide2.webp';
 
 /** 影音專區分頁 id 對應的網址名稱（?tab=...），現場演出 p1 是預設分頁，不加參數 */
 const VIDEO_TAB_SLUGS: Record<string, string> = {
@@ -36,6 +36,7 @@ const VIDEO_TAB_SLUGS: Record<string, string> = {
 
 function MainContent() {
   const { t, lang, setLang } = useTranslation();
+  const playerTitle = lang === 'en' ? 'Video player' : lang === 'ja' ? '動画プレーヤー' : '影片播放器';
   const [timelineFilter, setTimelineFilter] = useState<'all' | 'first' | 'album' | 'followers'>('all');
   const timelineItems = t.timelineItems as any[];
   const filteredTimelineItems = (() => {
@@ -284,6 +285,7 @@ function MainContent() {
                           className="absolute inset-0 w-full h-full object-cover hover:opacity-100 transition-all duration-700"
                           referrerPolicy="no-referrer"
                           loading={currentImageIndex === 0 ? "eager" : "lazy"}
+                          fetchPriority={currentImageIndex === 0 ? "high" : undefined}
                         />
                       </AnimatePresence>
                       <div className="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent pointer-events-none"></div>
@@ -729,7 +731,7 @@ function MainContent() {
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
                     <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                       <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img
+                        <img loading="lazy"
                           src="https://i0.wp.com/partystar.media/wp-content/uploads/2026/10/%E6%BC%94%E5%87%BA%E5%98%89%E8%B3%93-Ponpon-2.jpg?fit=1621%2C1080&ssl=1"
                           alt="News Article"
                           className="w-full h-full object-cover object-top opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
@@ -764,7 +766,7 @@ function MainContent() {
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
                     <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                       <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img
+                        <img loading="lazy"
                           src="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/10/06/35396081.jpg&M=1&s=Y&x=0&y=0&sw=1170&sh=780&sl=W&fw=800&exp=3600"
                           alt="News Article"
                           className="w-full h-full object-cover object-top opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
@@ -799,7 +801,7 @@ function MainContent() {
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
                     <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                       <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img
+                        <img loading="lazy"
                           src="https://static-cdn.nextapple.tw/prod/2026-10/4F2C740F6CBBBA7E9E84EAEA727FE1C4/4d897bbf787a72a9bab2cf1f9ddf1848_1280.jpeg"
                           alt="News Article"
                           className="w-full h-full object-cover object-top opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
@@ -869,7 +871,7 @@ function MainContent() {
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
                     <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                       <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img
+                        <img loading="lazy"
                           src="https://jazzguitartoday.com/wp-content/uploads/2026/09/IMG_2169-copy.jpeg"
                           alt="News Article"
                           className="w-full h-full object-cover object-top opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
@@ -904,7 +906,7 @@ function MainContent() {
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
                     <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                       <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img
+                        <img loading="lazy"
                           src="https://pgw.worldjournal.com/gw/photo.php?u=https://uc.udn.com.tw/photo/wj/realtime/2025/10/11/33336910.jpg&s=Y&x=0&y=19&sw=1280&sh=852&sl=W&fw=800&exp=3600"
                           alt="News Article"
                           className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
@@ -939,7 +941,7 @@ function MainContent() {
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
                     <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                       <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img
+                        <img loading="lazy"
                           src="/heavenraven-cover.JPG"
                           alt="News Article"
                           className="w-full h-full object-cover object-[center_15%] opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
@@ -974,7 +976,7 @@ function MainContent() {
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
                     <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                       <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img
+                        <img loading="lazy"
                           src="https://img.taipeitimes.com/images/2025/07/27/P03-250727-601.jpg"
                           alt="News Article"
                           className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
@@ -1009,7 +1011,7 @@ function MainContent() {
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
                     <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                       <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img
+                        <img loading="lazy"
                           src="https://ocacnews.net/storage/articleImages/20250722/M2_dbff1573ef73ec0a4780d7e1726880bc.jpeg"
                           alt="News Article"
                           className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
@@ -1044,7 +1046,7 @@ function MainContent() {
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
                     <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                       <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img
+                        <img loading="lazy"
                           src="https://ocacnews.net/storage/articleImages/20250719/M2_yYFC1QYylcwhLOAcFiLFesVyj7ZJYaL5apEMScyD.jpg"
                           alt="News Article"
                           className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
@@ -1079,7 +1081,7 @@ function MainContent() {
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
                     <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                       <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img
+                        <img loading="lazy"
                           src="https://imgcdn.cna.com.tw/www/webphotos/WebOg/600/20250718/1365x716_469323157184.jpg"
                           alt="News Article"
                           className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
@@ -1114,7 +1116,7 @@ function MainContent() {
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
                     <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                       <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img
+                        <img loading="lazy"
                           src="https://shoutoutla.s3.us-west-1.amazonaws.com/wp-content/uploads/2024/04/c-PersonalPonponChen__IMG3539_1712979648617.jpg"
                           alt="News Article"
                           className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
@@ -1149,7 +1151,7 @@ function MainContent() {
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
                     <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                       <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img
+                        <img loading="lazy"
                           src="https://cdn2.ettoday.net/images/3271/e3271688.jpg"
                           alt="News Article"
                           className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
@@ -1184,7 +1186,7 @@ function MainContent() {
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
                     <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                       <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5 flex items-start justify-center">
-                        <img
+                        <img loading="lazy"
                           src="https://images.chinatimes.com/newsphoto/2016-08-24/1024/BBC100_P_02_02.jpg"
                           alt="News Article"
                           className="w-full h-full object-cover object-top opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
@@ -1219,7 +1221,7 @@ function MainContent() {
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
                     <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                       <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img
+                        <img loading="lazy"
                           src="https://img.ltn.com.tw/Upload/news/600/2015/05/24/1327418_1.jpg"
                           alt="News Article"
                           className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
@@ -1274,7 +1276,7 @@ function MainContent() {
                       <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
                       <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                         <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                          <img
+                          <img loading="lazy"
                             src="/ner-interview-cover.JPG"
                             alt="Interview Cover"
                             className="w-full h-full object-cover object-top opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
@@ -1306,7 +1308,7 @@ function MainContent() {
                       <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
                       <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                         <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                          <img
+                          <img loading="lazy"
                             src={slide1Img}
                             alt="Interview Cover"
                             className="w-full h-full object-cover object-top opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
@@ -1339,7 +1341,7 @@ function MainContent() {
                       <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
                       <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                         <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                          <img
+                          <img loading="lazy"
                             src="https://shoutoutla.s3.us-west-1.amazonaws.com/wp-content/uploads/2024/04/c-PersonalPonponChen__IMG3539_1712979648617.jpg"
                             alt="Interview Cover"
                             className="w-full h-full object-cover object-top opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
@@ -1793,6 +1795,7 @@ function MainContent() {
               <div className="relative aspect-video w-full bg-black">
                 {activeTimelineVideo.type === 'youtube' ? (
                   <iframe
+                    title={playerTitle}
                     src={`https://www.youtube.com/embed/${activeTimelineVideo.videoId}?autoplay=1${activeTimelineVideo.startTime ? `&start=${activeTimelineVideo.startTime}` : ''}${activeTimelineVideo.endTime ? `&end=${activeTimelineVideo.endTime}` : ''}`}
                     className="absolute inset-0 w-full h-full border-0"
                     allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
@@ -1800,6 +1803,7 @@ function MainContent() {
                   ></iframe>
                 ) : (
                   <iframe
+                    title={playerTitle}
                     src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(activeTimelineVideo.url)}&show_text=false&width=560`}
                     className="absolute inset-0 w-full h-full border-0"
                     scrolling="no"
@@ -1828,7 +1832,9 @@ export default function App() {
   // 語言切換是整頁導向，所以這個值在單次瀏覽期間不會變。
   return (
     <Router basename={getBasename(window.location.pathname)}>
-      <MainContent />
+      <MotionConfig reducedMotion="user">
+        <MainContent />
+      </MotionConfig>
     </Router>
   );
 }

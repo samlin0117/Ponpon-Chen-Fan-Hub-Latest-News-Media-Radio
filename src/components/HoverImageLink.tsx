@@ -70,7 +70,7 @@ export const HoverImageLink: FC<HoverImageLinkProps> = ({ text, url, linkUrl, ph
         >
           <span className="relative min-h-[120px] bg-[#1a1a1a] flex items-center justify-center">
             {!imgError ? (
-              <img src={url} alt="" className="w-full h-auto object-cover block" onError={() => setImgError(true)} />
+              <img loading="lazy" src={url} alt="" className="w-full h-auto object-cover block" onError={() => setImgError(true)} />
             ) : (
               <span className="text-gray-400 text-sm text-center p-6 mb-6 block">
                 照片預覽已失效<br /><span className="text-xs text-gray-500">(FB圖床網址有時效限制)</span>
@@ -104,7 +104,7 @@ export const HoverImageLink: FC<HoverImageLinkProps> = ({ text, url, linkUrl, ph
               className="relative block w-full rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-[#1a1a1a]"
             >
               {!imgError ? (
-                <img src={url} alt="" className="w-full h-auto object-cover block" onError={() => setImgError(true)} />
+                <img loading="lazy" src={url} alt="" className="w-full h-auto object-cover block" onError={() => setImgError(true)} />
               ) : (
                 <span className="block text-gray-400 text-sm text-center p-6">
                   照片預覽已失效<br /><span className="text-xs text-gray-500">(FB圖床網址有時效限制)</span>

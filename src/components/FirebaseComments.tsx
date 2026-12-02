@@ -164,12 +164,13 @@ const FirebaseComments: React.FC<FirebaseCommentsProps> = ({ lang, t }) => {
       {/* Comment Form */}
       <form onSubmit={handleSubmit} className="mb-12 space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-400 mb-2">
+          <label htmlFor="comment-name" className="block text-sm font-medium text-gray-400 mb-2">
             {lang === 'zh' ? '暱稱' : lang === 'ja' ? '名前' : 'Name'}
           </label>
           <div className="relative">
             <User className="absolute left-3 top-3.5 w-5 h-5 text-gray-500" />
             <input
+              id="comment-name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -182,10 +183,11 @@ const FirebaseComments: React.FC<FirebaseCommentsProps> = ({ lang, t }) => {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-400 mb-2">
+          <label htmlFor="comment-content" className="block text-sm font-medium text-gray-400 mb-2">
             {lang === 'zh' ? '留言內容' : lang === 'ja' ? 'コメント' : 'Message'}
           </label>
           <textarea
+            id="comment-content"
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder={getPlaceholderContent()}

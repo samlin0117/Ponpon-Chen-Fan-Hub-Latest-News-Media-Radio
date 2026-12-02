@@ -16,9 +16,6 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
-    build: {
-      assetsInlineLimit: 1000000, // Force inline images smaller than 1 MB to guarantee finding them on GH Pages
-    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
