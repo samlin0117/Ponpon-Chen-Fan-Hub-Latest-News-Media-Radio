@@ -38,7 +38,8 @@ export const HoverImageLink: FC<HoverImageLinkProps> = ({ text, url, linkUrl, ph
   // Close the mobile preview on Esc.
   useEffect(() => {
     if (!isOpenMobile) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setIsOpenMobile(false); };
+    // preventDefault：只關預覽，不讓 Esc 接著把外層的彈窗 (<dialog>) 也關掉
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); setIsOpenMobile(false); } };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [isOpenMobile]);
@@ -131,7 +132,8 @@ export const HoverImageLink: FC<HoverImageLinkProps> = ({ text, url, linkUrl, ph
             </a>
           </div>
         </>,
-        document.body
+        // 連結在彈窗 (<dialog>) 裡時要放進同一個彈窗：彈窗外的東西會被它擋住、點不到
+        anchorRef.current?.closest('dialog') ?? document.body
       )}
     </a>
   );

@@ -22,6 +22,7 @@ import { useTranslation } from './hooks/useTranslation';
 import { getBasename } from './i18n/route';
 import slide1Img from './assets/slide1.webp';
 import slide2Img from './assets/slide2.webp';
+import ModalDialog, { closeLabel } from './components/ModalDialog';
 
 /** 影音專區分頁 id 對應的網址名稱（?tab=...），現場演出 p1 是預設分頁，不加參數 */
 const VIDEO_TAB_SLUGS: Record<string, string> = {
@@ -1769,7 +1770,7 @@ function MainContent() {
       {/* Timeline Video Modal */}
       <AnimatePresence>
         {activeTimelineVideo && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6">
+          <ModalDialog label={playerTitle} onClose={() => setActiveTimelineVideo(null)} className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -1786,6 +1787,7 @@ function MainContent() {
             >
               <div className="absolute top-0 right-0 z-20 p-4">
                 <button
+                  aria-label={closeLabel(lang)}
                   onClick={() => setActiveTimelineVideo(null)}
                   className="p-2 rounded-full bg-black/60 hover:bg-white/20 text-white backdrop-blur-md transition-colors"
                 >
@@ -1813,7 +1815,7 @@ function MainContent() {
                 )}
               </div>
             </motion.div>
-          </div>
+          </ModalDialog>
         )}
       </AnimatePresence>
 

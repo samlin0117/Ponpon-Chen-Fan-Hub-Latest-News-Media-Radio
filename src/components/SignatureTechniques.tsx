@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Mic2, Music, Wind, Radio, MessageSquare, PlayCircle, Star, Info, Youtube, History, X, Shuffle, Play, ArrowUp, Drum } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation';
+import ModalDialog, { closeLabel } from './ModalDialog';
 
 interface Master {
   name: string;
@@ -395,7 +396,7 @@ export default function SignatureTechniques() {
       {/* Video Modal */}
       <AnimatePresence>
         {activeVideoHref && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6">
+          <ModalDialog label={playerTitle} onClose={() => setActiveVideoHref(null)} className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -412,6 +413,7 @@ export default function SignatureTechniques() {
             >
               <div className="absolute top-0 right-0 z-10 p-4">
                 <button
+                  aria-label={closeLabel(lang)}
                   onClick={() => setActiveVideoHref(null)}
                   className="p-2 rounded-full bg-black/60 hover:bg-white/20 text-white backdrop-blur-md transition-colors"
                 >
@@ -428,7 +430,7 @@ export default function SignatureTechniques() {
                 ></iframe>
               </div>
             </motion.div>
-          </div>
+          </ModalDialog>
         )}
       </AnimatePresence>
     </div>

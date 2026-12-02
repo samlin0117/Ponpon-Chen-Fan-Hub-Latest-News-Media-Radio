@@ -3,6 +3,7 @@ import { Play, X, ExternalLink } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from '../hooks/useTranslation';
+import ModalDialog, { closeLabel } from './ModalDialog';
 
 // FB SDK Video Player：支援 startTime / endTime 片段播放
 function FbVideoPlayer({ video, isFbVertical }: { video: VideoInfo; isFbVertical: boolean }) {
@@ -170,8 +171,10 @@ export default function VideoCard({ video }: { video: VideoInfo; key?: any }) {
           </p>
         </div>
 
-        <div
-          className="w-full rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black relative flex justify-center items-center group-hover:border-gold/50 transition-colors duration-500 cursor-pointer aspect-video"
+        <button
+          type="button"
+          aria-label={localizedTitle}
+          className="w-full rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black relative flex justify-center items-center group-hover:border-gold/50 transition-colors duration-500 cursor-pointer aspect-video focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           onClick={() => {
             if (video.platform === 'instagram') {
               window.open(`https://www.instagram.com/p/${video.embedUrl}/`, '_blank', 'noopener,noreferrer');
@@ -243,6 +246,8 @@ export default function VideoCard({ video }: { video: VideoInfo; key?: any }) {
             <div className="w-full h-full flex justify-center items-center overflow-hidden relative pointer-events-none bg-black">
               <iframe
                 title={localizedTitle}
+                tabIndex={-1}
+                aria-hidden="true"
                 src={video.embedUrl.replace(/width=\d+/, isFbVertical ? 'width=316' : 'width=350')}
                 className={isFbVertical ? "h-full aspect-[9/16]" : "w-full h-full"}
                 style={{ border: 'none', overflow: 'hidden' }}
@@ -345,11 +350,11 @@ export default function VideoCard({ video }: { video: VideoInfo; key?: any }) {
               </div>
             </>
           )}
-        </div>
+        </button>
       </div>
 
       {isModalOpen && typeof document !== 'undefined' && createPortal(
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-0 md:p-12 bg-black/95 backdrop-blur-xl transition-opacity animate-in fade-in duration-300">
+        <ModalDialog label={localizedTitle} onClose={handleCloseModal} className="fixed inset-0 z-[9999] flex items-center justify-center p-0 md:p-12 bg-black/95 backdrop-blur-xl transition-opacity animate-in fade-in duration-300">
           {(() => {
             let link = video.originalUrl;
             if (!link) {
@@ -380,7 +385,7 @@ export default function VideoCard({ video }: { video: VideoInfo; key?: any }) {
           })()}
           <button
             onClick={handleCloseModal}
-            className="absolute top-4 right-4 md:top-8 md:right-8 p-3 bg-white/5 hover:bg-gold/20 hover:text-gold rounded-full text-white/70 hover:text-white transition-all cursor-pointer z-[10000] focus:outline-none"
+            className="absolute top-4 right-4 md:top-8 md:right-8 p-3 bg-white/5 hover:bg-gold/20 hover:text-gold rounded-full text-white/70 hover:text-white transition-all cursor-pointer z-[10000] focus-visible:outline-2 focus-visible:outline-gold"
             aria-label="Close modal"
           >
             <X className="w-6 h-6 md:w-8 md:h-8" />
@@ -480,7 +485,7 @@ export default function VideoCard({ video }: { video: VideoInfo; key?: any }) {
               {lang === 'en' ? "Can't play? Watch on Bilibili" : lang === 'ja' ? '再生できない場合は Bilibili で見る' : '無法播放？到 Bilibili 觀看'}
             </a>
           )}
-        </div>,
+        </ModalDialog>,
         document.body
       )}
     </>

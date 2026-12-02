@@ -4,6 +4,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Music, Disc3, ExternalLink, Search, X, BookOpen, Calendar, Type } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation';
 import { repertoireData, RepertoireSong } from '../data/repertoire';
+import ModalDialog, { closeLabel } from './ModalDialog';
 
 const Repertoire: React.FC = () => {
   const { t } = useTranslation();
@@ -314,7 +315,7 @@ const Repertoire: React.FC = () => {
       {/* Modal for Progressive Disclosure */}
       <AnimatePresence>
         {selectedSong && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6">
+          <ModalDialog label={localizedSongs[selectedSong.id]?.title || selectedSong.id} onClose={closeSong} className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -407,7 +408,7 @@ const Repertoire: React.FC = () => {
                 )}
               </div>
             </motion.div>
-          </div>
+          </ModalDialog>
         )}
       </AnimatePresence>
     </section>

@@ -4,8 +4,11 @@ import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import VideoCard, { PLATFORM_LABELS } from './VideoCard';
+import ModalDialog, { closeLabel } from './ModalDialog';
+import { useTranslation } from '../hooks/useTranslation';
 
 export default function VideoGroupCard({ name, videos }: { name: string; videos: VideoInfo[]; key?: any }) {
+  const { lang } = useTranslation();
   const [isExpanded, setIsExpanded] = useState(false);
   const mainVideo = videos[0];
   const date = mainVideo.displayDate || mainVideo.date;
@@ -47,8 +50,10 @@ export default function VideoGroupCard({ name, videos }: { name: string; videos:
           </div>
         </div>
         
-        <div 
-          className="w-full rounded-2xl overflow-hidden shadow-2xl border border-gold/30 bg-black relative flex justify-center items-center group-hover:border-gold transition-all duration-500 cursor-pointer aspect-video"
+        <button
+          type="button"
+          aria-label={`View Collection: ${name}`}
+          className="w-full rounded-2xl overflow-hidden shadow-2xl border border-gold/30 bg-black relative flex justify-center items-center group-hover:border-gold transition-all duration-500 cursor-pointer aspect-video focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           onClick={() => setIsExpanded(true)}
         >
           {/* Stack effect background layers */}
@@ -69,14 +74,15 @@ export default function VideoGroupCard({ name, videos }: { name: string; videos:
             </div>
             <span className="text-xs uppercase tracking-[0.2em] text-gold-light font-bold drop-shadow-lg">View Collection</span>
           </div>
-        </div>
+        </button>
       </div>
 
       {isExpanded && typeof document !== 'undefined' && createPortal(
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/95 backdrop-blur-2xl transition-opacity animate-in fade-in duration-300">
+        <ModalDialog label={name} onClose={() => setIsExpanded(false)} className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/95 backdrop-blur-2xl transition-opacity animate-in fade-in duration-300">
           <button 
+            aria-label={closeLabel(lang)}
             onClick={() => setIsExpanded(false)}
-            className="absolute top-4 right-4 md:top-8 md:right-8 p-3 bg-white/5 hover:bg-gold/20 hover:text-gold rounded-full text-white/70 hover:text-white transition-all cursor-pointer z-[10000] focus:outline-none"
+            className="absolute top-4 right-4 md:top-8 md:right-8 p-3 bg-white/5 hover:bg-gold/20 hover:text-gold rounded-full text-white/70 hover:text-white transition-all cursor-pointer z-[10000] focus-visible:outline-2 focus-visible:outline-gold"
           >
             <X className="w-6 h-6 md:w-8 md:h-8" />
           </button>
@@ -143,7 +149,7 @@ export default function VideoGroupCard({ name, videos }: { name: string; videos:
               </div>
             </div>
           </div>
-        </div>,
+        </ModalDialog>,
         document.body
       )}
     </>

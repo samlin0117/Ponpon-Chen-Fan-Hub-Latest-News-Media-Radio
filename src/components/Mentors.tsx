@@ -4,6 +4,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Heart, Users, X, ChevronRight } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation';
 import { renderRichText } from './HoverImageLink';
+import ModalDialog, { closeLabel } from './ModalDialog';
 
 // FB SDK Player with startTime/endTime control (must be outside Mentors component)
 function FbVideoPlayerMentor({ url, startTime, endTime, isVertical }: { url: string, startTime?: number, endTime?: number, isVertical?: boolean }) {
@@ -168,14 +169,15 @@ const Mentors = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {mentorsData.list.map((mentor: any, idx: number) => (
-              <motion.div
+              <motion.button
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
+                type="button"
                 onClick={() => openMentor(idx)}
-                className="bg-dark/50 border border-white/5 p-6 md:p-8 rounded-2xl cursor-pointer hover:bg-white/5 hover:border-gold/30 transition-all duration-300 group flex flex-col h-full"
+                className="bg-dark/50 border border-white/5 p-6 md:p-8 rounded-2xl cursor-pointer hover:bg-white/5 hover:border-gold/30 transition-all duration-300 group flex flex-col h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center shrink-0">
@@ -192,7 +194,7 @@ const Mentors = () => {
                 <div className="mt-6 flex items-center text-gold/70 text-sm font-medium group-hover:text-gold transition-colors">
                   閱讀更多 <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
                 </div>
-              </motion.div>
+              </motion.button>
             ))}
           </div>
         </motion.div>
@@ -200,7 +202,7 @@ const Mentors = () => {
 
       <AnimatePresence>
         {selectedMentor && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-12">
+          <ModalDialog label={selectedMentor.name} onClose={closeMentor} className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-12">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -222,6 +224,7 @@ const Mentors = () => {
                   <p className="text-sm tracking-widest text-gray-400 uppercase">{selectedMentor.role}</p>
                 </div>
                 <button
+                  aria-label={closeLabel(lang)}
                   onClick={closeMentor}
                   className="p-2 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors"
                 >
@@ -282,14 +285,14 @@ const Mentors = () => {
                 </div>
               </div>
             </motion.div>
-          </div>
+          </ModalDialog>
         )}
       </AnimatePresence>
 
       {/* Video Modal */}
       <AnimatePresence>
         {activeVideo && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6">
+          <ModalDialog label={playerTitle} onClose={() => setActiveVideo(null)} className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -306,6 +309,7 @@ const Mentors = () => {
             >
               <div className="absolute top-0 right-0 z-20 p-4">
                 <button
+                  aria-label={closeLabel(lang)}
                   onClick={() => setActiveVideo(null)}
                   className="p-2 rounded-full bg-black/60 hover:bg-white/20 text-white backdrop-blur-md transition-colors"
                 >
@@ -335,7 +339,7 @@ const Mentors = () => {
                 )}
               </div>
             </motion.div>
-          </div>
+          </ModalDialog>
         )}
       </AnimatePresence>
     </section>
