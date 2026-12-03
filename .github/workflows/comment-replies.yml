@@ -1,0 +1,37 @@
+name: Apply Telegram replies to guestbook comments
+
+# 在 Telegram 對留言通知按「回覆」→ 寫成網站上的管理員回覆（細節見 scripts/apply-telegram-replies.mjs）。
+# 不另外排程：每次通知流程（comment-notify.yml）跑完就接著跑一次，也可以手動執行。
+# 需要的 Secrets：TELEGRAM_BOT_TOKEN、VITE_TELEGRAM_CHAT_ID，以及 Firebase 服務帳戶的 FIREBASE_SERVICE_ACCOUNT。
+on:
+  workflow_run:
+    workflows: ["Notify new guestbook comments"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: comment-replies
+  cancel-in-progress: false
+
+jobs:
+  replies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Apply replies
+        run: node scripts/apply-telegram-replies.mjs
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || secrets.VITE_TELEGRAM_CHAT_ID }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

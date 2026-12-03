@@ -72,7 +72,8 @@ const fresh = keys.filter((k) => k > lastKey);
 for (const key of fresh) {
   const c = data[key] || {};
   // 網頁上有字數限制，但直接打 Firebase 可以繞過，這裡再截一次，避免超過 Telegram 的 4096 字上限
-  const text = `🎉 粉絲網站有新留言囉！\n\n👤 暱稱：${String(c.name ?? '').slice(0, 100)}\n💬 內容：${String(c.content ?? '').slice(0, 1500)}`;
+  // 最後一行的留言編號給 scripts/apply-telegram-replies.mjs 用：對這則通知按「回覆」就能回覆網站上的留言
+  const text = `🎉 粉絲網站有新留言囉！\n\n👤 暱稱：${String(c.name ?? '').slice(0, 100)}\n💬 內容：${String(c.content ?? '').slice(0, 1500)}\n\n↩️ 直接回覆這則訊息，就能在網站上回覆這則留言\n🔑 留言編號：${key}`;
   const tg = await fetch(`${TELEGRAM_API}/bot${token}/sendMessage`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
