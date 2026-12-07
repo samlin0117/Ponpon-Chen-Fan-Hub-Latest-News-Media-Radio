@@ -19,6 +19,26 @@ const STATE_FILE = process.env.STATE_FILE || '.comment-notify/last-key.txt';
 const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
 const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
 
+// GitHub 的機器偶爾連不上 Telegram 或 Firebase（連線逾時）。這種網路錯誤重試幾次，還是不行就結束、
+// 留到下一輪處理（狀態只在發送成功後才前進，不會漏發），不讓流程變紅、寄失敗通知信。
+// HTTP 錯誤（例如密鑰錯誤的 401）不在這裡處理，照樣失敗，才看得到問題。
+const RETRY_DELAY_MS = Number(process.env.RETRY_DELAY_MS ?? 5000);
+const fetchOrWait = async (url, options) => {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fetch(url, { ...options, signal: AbortSignal.timeout(20000) });
+    } catch (e) {
+      if (attempt < 3) {
+        await new Promise((r) => setTimeout(r, attempt * RETRY_DELAY_MS));
+        continue;
+      }
+      // 只印主機名稱，網址裡有密鑰
+      console.log(`::warning::${new URL(url).host} unreachable (${e.cause?.code || e.name}); will retry on the next run.`);
+      process.exit(0);
+    }
+  }
+};
+
 // 告訴 workflow 狀態有沒有變、最新的 key 是什麼，變了才存快取
 const saveState = async (key) => {
   await mkdir(dirname(STATE_FILE), { recursive: true });
@@ -52,7 +72,7 @@ if (!tokenShape) {
 }
 console.log(`Using bot ${tokenShape[1]}.`);
 
-const res = await fetch(COMMENTS_URL);
+const res = await fetchOrWait(COMMENTS_URL);
 if (!res.ok) throw new Error(`Firebase responded ${res.status}`);
 const data = (await res.json()) || {};
 const keys = Object.keys(data).sort();
@@ -74,7 +94,7 @@ for (const key of fresh) {
   // 網頁上有字數限制，但直接打 Firebase 可以繞過，這裡再截一次，避免超過 Telegram 的 4096 字上限
   // 最後一行的留言編號給 scripts/apply-telegram-replies.mjs 用：對這則通知按「回覆」就能回覆網站上的留言
   const text = `🎉 粉絲網站有新留言囉！\n\n👤 暱稱：${String(c.name ?? '').slice(0, 100)}\n💬 內容：${String(c.content ?? '').slice(0, 1500)}\n\n↩️ 直接回覆這則訊息，就能在網站上回覆這則留言\n🔑 留言編號：${key}`;
-  const tg = await fetch(`${TELEGRAM_API}/bot${token}/sendMessage`, {
+  const tg = await fetchOrWait(`${TELEGRAM_API}/bot${token}/sendMessage`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: chatId, text }),

@@ -27,8 +27,28 @@ if (!token || !chatId || !serviceAccount) {
   process.exit(0);
 }
 
+// GitHub 的機器偶爾連不上 Telegram（連線逾時）。這種網路錯誤重試幾次，還是不行就結束、留到下一輪
+// （還沒確認的訊息 Telegram 會保留，5 分鐘後再處理），不讓流程變紅、寄失敗通知信。
+// HTTP 錯誤（例如密鑰錯誤的 401）不在這裡處理，照樣失敗，才看得到問題。
+const RETRY_DELAY_MS = Number(process.env.RETRY_DELAY_MS ?? 5000);
+const fetchOrWait = async (url, options) => {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fetch(url, { ...options, signal: AbortSignal.timeout(20000) });
+    } catch (e) {
+      if (attempt < 3) {
+        await new Promise((r) => setTimeout(r, attempt * RETRY_DELAY_MS));
+        continue;
+      }
+      // 只印主機名稱，網址裡有密鑰
+      console.log(`::warning::${new URL(url).host} unreachable (${e.cause?.code || e.name}); will retry on the next run.`);
+      process.exit(0);
+    }
+  }
+};
+
 const tg = async (method, body) => {
-  const res = await fetch(`${TELEGRAM_API}/bot${token}/${method}`, {
+  const res = await fetchOrWait(`${TELEGRAM_API}/bot${token}/${method}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body ?? {}),
@@ -58,7 +78,7 @@ const getAccessToken = async () => {
     exp: now + 3600,
   }))}`;
   const signature = createSign('RSA-SHA256').update(unsigned).sign(sa.private_key).toString('base64url');
-  const res = await fetch(sa.token_uri, {
+  const res = await fetchOrWait(sa.token_uri, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: `${unsigned}.${signature}` }),
@@ -70,7 +90,7 @@ const getAccessToken = async () => {
 
 const db = async (method, path, body) => {
   const url = `${DB_URL}/${path}.json?access_token=${encodeURIComponent(await getAccessToken())}`;
-  const res = await fetch(url, {
+  const res = await fetchOrWait(url, {
     method,
     headers: body ? { 'Content-Type': 'application/json' } : undefined,
     body: body ? JSON.stringify(body) : undefined,
