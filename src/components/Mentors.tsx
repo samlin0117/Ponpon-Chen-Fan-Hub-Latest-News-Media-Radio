@@ -137,9 +137,10 @@ const Mentors = () => {
         if (videoId) {
           setActiveVideo({ type: 'youtube', url, videoId, embedUrl });
         }
-      } else if (url.includes('facebook.com') && (url.includes('/videos/') || url.includes('/share/v/'))) {
+      } else if (url.includes('facebook.com') && (url.includes('/videos/') || url.includes('/share/v/') || url.includes('/reel/'))) {
         e.preventDefault();
-        const isVertical = aTag.dataset.vertical === 'true';
+        // FB Reels 是直式影片，跟影片頁一樣用 9:16 的播放框
+        const isVertical = aTag.dataset.vertical === 'true' || url.includes('/reel/');
         const startTime = aTag.dataset.fbStart ? parseInt(aTag.dataset.fbStart) : undefined;
         const endTime = aTag.dataset.fbEnd ? parseInt(aTag.dataset.fbEnd) : undefined;
         setActiveVideo({ type: 'facebook', url, isVertical, startTime, endTime });
@@ -327,7 +328,7 @@ const Mentors = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 20, scale: 0.95 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className={`relative bg-black border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col ${activeVideo.isVertical ? 'w-[min(100%,400px)] aspect-[9/16]' : 'w-full max-w-4xl'}`}
+              className={`relative bg-black border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col ${activeVideo.isVertical ? 'w-[min(100%,400px,calc((100dvh_-_3rem)*9/16))] aspect-[9/16]' : 'w-full max-w-4xl'}`}
             >
               <div className="absolute top-0 right-0 z-20 p-4">
                 <button
@@ -352,7 +353,7 @@ const Mentors = () => {
                   : (
                   <iframe
                     title={playerTitle}
-                    src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(activeVideo.url)}&show_text=false&width=560`}
+                    src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(activeVideo.url)}&show_text=false&width=${activeVideo.isVertical ? 500 : 560}`}
                     className="absolute inset-0 w-full h-full border-0"
                     scrolling="no"
                     allowFullScreen={true}
