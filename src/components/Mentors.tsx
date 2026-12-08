@@ -233,6 +233,28 @@ const Mentors = () => {
               </div>
 
               <div className="p-6 md:p-8 overflow-y-auto custom-scrollbar" onClick={handleVideoClick}>
+                {/* 和 Ponpon 的合照（資料裡的 photo / photoLink），只在點進來的介紹裡顯示，外層卡片不放 */}
+                {selectedMentor.photo && (
+                  <figure className="mb-10 max-w-sm sm:max-w-md mx-auto">
+                    <a
+                      href={selectedMentor.photoLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block rounded-2xl overflow-hidden border border-white/10 hover:border-gold/40 transition-colors"
+                    >
+                      <img
+                        src={selectedMentor.photo}
+                        alt={`${selectedMentor.name} & Ponpon`}
+                        width={800}
+                        height={800}
+                        className="w-full h-auto block"
+                      />
+                    </a>
+                    <figcaption className="mt-2 text-center text-xs text-gray-500">
+                      {(t as any).hero?.photoSource || '照片來源：Ponpon的fb粉絲專頁'}
+                    </figcaption>
+                  </figure>
+                )}
                 {selectedMentor.intro && (
                   <div className="mb-12 bg-dark-lighter/50 border border-gold/20 rounded-2xl p-6 md:p-8 relative overflow-hidden group shadow-lg">
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 pointer-events-none transition-transform group-hover:scale-110 duration-700"></div>
