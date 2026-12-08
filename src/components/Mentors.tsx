@@ -234,9 +234,10 @@ const Mentors = () => {
               </div>
 
               <div className="p-6 md:p-8 overflow-y-auto custom-scrollbar" onClick={handleVideoClick}>
-                {/* 和 Ponpon 的合照（資料裡的 photo / photoLink），只在點進來的介紹裡顯示，外層卡片不放 */}
+                {/* 和 Ponpon 的合照（資料裡的 photo / photoLink，直式照片再加 photoWidth / photoHeight），
+                    只在點進來的介紹裡顯示，外層卡片不放 */}
                 {selectedMentor.photo && (
-                  <figure className="mb-10 max-w-sm sm:max-w-md mx-auto">
+                  <figure className={`mb-10 mx-auto ${(selectedMentor.photoHeight || 800) > (selectedMentor.photoWidth || 800) ? 'max-w-xs sm:max-w-sm' : 'max-w-sm sm:max-w-md'}`}>
                     <a
                       href={selectedMentor.photoLink}
                       target="_blank"
@@ -246,8 +247,8 @@ const Mentors = () => {
                       <img
                         src={selectedMentor.photo}
                         alt={`${selectedMentor.name} & Ponpon`}
-                        width={800}
-                        height={800}
+                        width={selectedMentor.photoWidth || 800}
+                        height={selectedMentor.photoHeight || 800}
                         className="w-full h-auto block"
                       />
                     </a>
