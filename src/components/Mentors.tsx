@@ -234,29 +234,45 @@ const Mentors = () => {
               </div>
 
               <div className="p-6 md:p-8 overflow-y-auto custom-scrollbar" onClick={handleVideoClick}>
-                {/* 和 Ponpon 的合照（資料裡的 photo / photoLink，直式照片再加 photoWidth / photoHeight），
-                    只在點進來的介紹裡顯示，外層卡片不放 */}
-                {selectedMentor.photo && (
-                  <figure className={`mb-10 mx-auto ${(selectedMentor.photoHeight || 800) > (selectedMentor.photoWidth || 800) ? 'max-w-xs sm:max-w-sm' : 'max-w-sm sm:max-w-md'}`}>
-                    <a
-                      href={selectedMentor.photoLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block rounded-2xl overflow-hidden border border-white/10 hover:border-gold/40 transition-colors"
-                    >
-                      <img
-                        src={selectedMentor.photo}
-                        alt={`${selectedMentor.name} & Ponpon`}
-                        width={selectedMentor.photoWidth || 800}
-                        height={selectedMentor.photoHeight || 800}
-                        className="w-full h-auto block"
-                      />
-                    </a>
-                    <figcaption className="mt-2 text-center text-xs text-gray-500">
-                      {(t as any).hero?.photoSource || '照片來源：Ponpon的fb粉絲專頁'}
-                    </figcaption>
-                  </figure>
-                )}
+                {/* 和 Ponpon 的合照，只在點進來的介紹裡顯示，外層卡片不放。
+                    資料欄位：photo（必填）、photoWidth / photoHeight（不是正方形時填）、
+                    photoLink（FB 原圖網址；有填才會變成可點的連結並顯示照片來源） */}
+                {selectedMentor.photo && (() => {
+                  const w = selectedMentor.photoWidth || 800;
+                  const h = selectedMentor.photoHeight || 800;
+                  // 直式窄一點、橫式寬一點，免得照片把視窗佔滿或太小
+                  const frame = h > w ? 'max-w-xs sm:max-w-sm' : w > h ? 'max-w-md sm:max-w-xl' : 'max-w-sm sm:max-w-md';
+                  const img = (
+                    <img
+                      src={selectedMentor.photo}
+                      alt={`${selectedMentor.name} & Ponpon`}
+                      width={w}
+                      height={h}
+                      className="w-full h-auto block"
+                    />
+                  );
+                  return (
+                    <figure className={`mb-10 mx-auto ${frame}`}>
+                      {selectedMentor.photoLink ? (
+                        <a
+                          href={selectedMentor.photoLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block rounded-2xl overflow-hidden border border-white/10 hover:border-gold/40 transition-colors"
+                        >
+                          {img}
+                        </a>
+                      ) : (
+                        <div className="rounded-2xl overflow-hidden border border-white/10">{img}</div>
+                      )}
+                      {selectedMentor.photoLink && (
+                        <figcaption className="mt-2 text-center text-xs text-gray-500">
+                          {(t as any).hero?.photoSource || '照片來源：Ponpon的fb粉絲專頁'}
+                        </figcaption>
+                      )}
+                    </figure>
+                  );
+                })()}
                 {selectedMentor.intro && (
                   <div className="mb-12 bg-dark-lighter/50 border border-gold/20 rounded-2xl p-6 md:p-8 relative overflow-hidden group shadow-lg">
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 pointer-events-none transition-transform group-hover:scale-110 duration-700"></div>
