@@ -698,6 +698,16 @@ const allVideos: VideoInfo[] = [
 
 
   {
+    "id": "v-jaj7plDk9x8",
+    "platform": "youtube",
+    "category": "p6",
+    "title": "Ponpon Chen 陳芃瑄 – Jazz Guitar Solos 爵士吉他 Solo 精選｜Live 2024–2026",
+    "date": "2026-12-10",
+    "embedUrl": "jaj7plDk9x8",
+    "thumbnailUrl": "https://i.ytimg.com/vi/jaj7plDk9x8/maxresdefault.jpg",
+    "isFeatured": false
+  },
+  {
     "id": "v-TyEmFDNbn7w",
     "platform": "youtube",
     "category": "p6",
