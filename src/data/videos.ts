@@ -883,6 +883,17 @@ const allVideos: VideoInfo[] = [
 
 
   {
+    "id": "v-lyte6lzkkBo",
+    "platform": "youtube",
+    "category": "p3",
+    "title": "Ponponの音楽人生を本人に聞いてみた！｜井たくま × マコトコンドウ「すべての道はジャズに通ず。」",
+    "date": "2026-12-18",
+    "embedUrl": "lyte6lzkkBo",
+    "thumbnailUrl": "https://i.ytimg.com/vi/lyte6lzkkBo/maxresdefault.jpg",
+    "isFeatured": false,
+    "originalUrl": "https://www.youtube.com/watch?v=lyte6lzkkBo"
+  },
+  {
     "id": "v-RvXkdBIkuCA",
     "platform": "youtube",
     "category": "p3",
