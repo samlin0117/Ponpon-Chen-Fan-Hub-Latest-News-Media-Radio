@@ -13,9 +13,10 @@
  *   dist/en.html         dist/en/about.html   ← 英文
  *   dist/ja.html         dist/ja/about.html   ← 日文
  *   dist/jp.html         dist/jp/about.html   ← 轉址到 /ja（jp 常被誤當成日文前綴）
+ *   dist/mentors/3.html  dist/en/mentors/3.html ← 每位導師一頁，分享卡片顯示該導師
  *   dist/sitemap.xml     ← 依同一份資料產生，不需手動維護
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -92,9 +93,43 @@ function writeFile(relPath, content) {
 const template = readFileSync(join(distDir, 'index.html'), 'utf8');
 let count = 0;
 
+// ── 導師頁 /mentors/<索引> ─────────────────────────────────────────────────────
+// 靜態主機忽略查詢字串，/mentors?mentor=3 拿到的是 /mentors 的 HTML，og:url 也是 /mentors，
+// FB 等平台就會把分享卡片連回清單頁。所以每位導師要有自己的路徑與靜態頁。
+// 標題與描述的規則必須和 src/components/Seo.tsx 的 mentorFor() 一致。
+const locales = Object.fromEntries(
+  LANGS.map((lang) => [lang, JSON.parse(readFileSync(join(root, `src/locales/${lang}.json`), 'utf8'))])
+);
+const mentorCount = locales[DEFAULT_LANG].mentors.list.length;
+const mentorRoutes = Array.from({ length: mentorCount }, (_, i) => `/mentors/${i}`);
+
+function mentorMeta(lang, idx) {
+  const mentors = locales[lang].mentors;
+  const mentor = mentors.list[idx];
+  return {
+    title: `${mentor.name}｜${mentors.title}｜${siteName[lang]}`,
+    description: String(mentor.shortDesc ?? '').replace(/<[^>]*>/g, '').trim(),
+  };
+}
+
+/** 導師照片的分享圖：public/og/<照片檔名>.jpg（FB、LINE 對 webp 支援不穩，另存 jpg） */
+function mentorImage(idx) {
+  const photo = locales[DEFAULT_LANG].mentors.list[idx].photo;
+  if (!photo) return null;
+  const stem = photo.replace(/^.*\//, '').replace(/\.[^.]+$/, '');
+  if (!existsSync(join(root, 'public/og', `${stem}.jpg`))) return null;
+  const m = locales[DEFAULT_LANG].mentors.list[idx];
+  return { url: `${siteUrl}/og/${stem}.jpg`, width: m.photoWidth, height: m.photoHeight };
+}
+
+const routeEntries = [
+  ...Object.entries(pages).map(([route, byLang]) => [route, (lang) => byLang[lang], null]),
+  ...mentorRoutes.map((route, idx) => [route, (lang) => mentorMeta(lang, idx), mentorImage(idx)]),
+];
+
 for (const lang of LANGS) {
-  for (const [route, byLang] of Object.entries(pages)) {
-    const meta = byLang[lang];
+  for (const [route, metaFor, image] of routeEntries) {
+    const meta = metaFor(lang);
     const isHome = route === '/';
     const url = `${siteUrl}${buildPath(lang, route)}`;
     const title = meta.title; // pages.json 存的就是完整標題，不再自動附加站名
@@ -109,7 +144,12 @@ for (const lang of LANGS) {
     html = replaceMeta(html, 'property', 'og:url', url);
     html = replaceMeta(html, 'property', 'og:title', title);
     html = replaceMeta(html, 'property', 'og:description', meta.description);
-    html = replaceMeta(html, 'property', 'og:image', ogImage);
+    html = replaceMeta(html, 'property', 'og:image', image ? image.url : ogImage);
+    if (image?.width && image?.height) {
+      html = replaceMeta(html, 'property', 'og:image:width', String(image.width));
+      html = replaceMeta(html, 'property', 'og:image:height', String(image.height));
+      html = replaceMeta(html, 'property', 'twitter:image', image.url);
+    }
     html = replaceMeta(html, 'property', 'twitter:url', url);
     html = replaceMeta(html, 'property', 'twitter:title', title);
     html = replaceMeta(html, 'property', 'twitter:description', meta.description);
@@ -162,7 +202,7 @@ for (const route of Object.keys(pages)) {
 // ── sitemap.xml ──────────────────────────────────────────────────────────────
 const entries = [];
 for (const lang of LANGS) {
-  for (const route of Object.keys(pages)) {
+  for (const route of [...Object.keys(pages), ...mentorRoutes]) {
     const loc = `${siteUrl}${buildPath(lang, route)}`;
     const alts = [
       ['zh-Hant', `${siteUrl}${buildPath('zh', route)}`],

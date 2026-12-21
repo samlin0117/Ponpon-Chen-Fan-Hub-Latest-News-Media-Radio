@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Heart, Users, X, ChevronRight } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation';
 import { renderRichText } from './HoverImageLink';
@@ -79,17 +79,32 @@ const Mentors = () => {
   const mentorsData = (t as any).mentors;
   const navigate = useNavigate();
 
-  // 打開的導師記在網址 (?mentor=<清單索引>)，不只放在 state：手機上點出去看
-  // IG/FB 原文時，有些瀏覽器（LINE、FB 內建瀏覽器等）會無視 target="_blank"
-  // 在同一頁開啟，按上一頁回來就會回到這位導師的視窗，而不是清單。
+  // 打開的導師記在網址路徑 (/mentors/<清單索引>)，不只放在 state：
+  // 1. 手機上點出去看 IG/FB 原文時，有些瀏覽器（LINE、FB 內建瀏覽器等）會無視
+  //    target="_blank" 在同一頁開啟，按上一頁回來就會回到這位導師的視窗，而不是清單。
+  // 2. 每位導師有自己的網址，build 時也會產生對應的靜態頁（scripts/prerender-routes.mjs），
+  //    og:url 就是這個網址。若用 ?mentor= 查詢參數，靜態主機會回傳 /mentors 的頁面，
+  //    FB 等平台照 og:url 把分享卡片連回 /mentors，別人點進來就看不到這位導師。
   // zh/en/ja 的導師清單順序相同，所以索引不受語言影響。
-  const [searchParams, setSearchParams] = useSearchParams();
-  const mentorParam = searchParams.get('mentor');
-  const selectedMentor = mentorParam && /^\d+$/.test(mentorParam) ? mentorsData.list[Number(mentorParam)] ?? null : null;
+  const { mentorIdx } = useParams();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const selectedMentor = mentorIdx && /^\d+$/.test(mentorIdx) ? mentorsData.list[Number(mentorIdx)] ?? null : null;
+
+  // 舊的 ?mentor=3 連結（已經分享出去的）→ 換成 /mentors/3
+  const legacyParam = searchParams.get('mentor');
+  useEffect(() => {
+    if (!legacyParam || !/^\d+$/.test(legacyParam)) return;
+    const p = new URLSearchParams(searchParams);
+    p.delete('mentor');
+    const rest = p.toString();
+    navigate({ pathname: `/mentors/${legacyParam}`, search: rest ? `?${rest}` : '', hash: location.hash }, { replace: true });
+  }, [legacyParam]);
+
   const openedHere = useRef(false);
   const openMentor = (idx: number) => {
     openedHere.current = true;
-    setSearchParams(prev => { const p = new URLSearchParams(prev); p.set('mentor', String(idx)); return p; });
+    navigate({ pathname: `/mentors/${idx}`, search: location.search });
   };
   const closeMentor = () => {
     if (openedHere.current) {
@@ -97,8 +112,8 @@ const Mentors = () => {
       openedHere.current = false;
       navigate(-1);
     } else {
-      // 帶著 ?mentor= 進來的（例如從 IG 按上一頁）：只拿掉參數，免得退出本站
-      setSearchParams(prev => { const p = new URLSearchParams(prev); p.delete('mentor'); return p; }, { replace: true });
+      // 直接用導師網址進來的（分享連結、從 IG 按上一頁）：換成清單頁，免得退出本站
+      navigate({ pathname: '/mentors', search: location.search }, { replace: true });
     }
   };
   const [activeVideo, setActiveVideo] = useState<{type: 'youtube' | 'facebook', url: string, videoId?: string, embedUrl?: string, isVertical?: boolean, startTime?: number, endTime?: number} | null>(null);

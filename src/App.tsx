@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Youtube, Instagram, Facebook, Globe, Music, Mic2, AtSign, Menu, X, Trophy, ArrowRight, Star, Disc3, Users, TrendingUp, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
@@ -118,7 +118,13 @@ function MainContent() {
   const closeMenu = () => setIsMenuOpen(false);
 
   // Scroll to top when changing route
+  // 音樂推手頁開關導師視窗（/mentors ↔ /mentors/3）只是開關彈窗，不捲回頂端
+  const prevPathRef = useRef(location.pathname);
   useEffect(() => {
+    const prev = prevPathRef.current;
+    prevPathRef.current = location.pathname;
+    const isMentors = (p: string) => /^\/mentors(\/|$)/.test(p);
+    if (isMentors(prev) && isMentors(location.pathname)) return;
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
@@ -397,7 +403,8 @@ function MainContent() {
             </div>
           } />
 
-          <Route path="/mentors" element={
+          {/* /mentors/3 = 打開第 3 位導師的介紹，每位導師有自己可分享的網址 */}
+          <Route path="/mentors/:mentorIdx?" element={
             <div className="pt-20">
               <Mentors />
             </div>
