@@ -1,14 +1,17 @@
-import { useState, useEffect, useRef } from 'react';
+import { Fragment, useState, useEffect, useRef } from 'react';
 import { Youtube, Instagram, Facebook, Globe, Music, Mic2, AtSign, Menu, X, Trophy, ArrowRight, Star, Disc3, Users, TrendingUp, ChevronDown, MessageSquareText } from 'lucide-react';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
+import CommentForm from './components/CommentForm';
 import FirebaseComments from './components/FirebaseComments';
 import { videoList, VideoInfo } from './data/videos';
+import { newsArticles, newsText } from './data/news';
 import { taipeiJazz2026Coverage } from './data/pressCoverage';
 import VideoCard from './components/VideoCard';
 import VideoGroupCard from './components/VideoGroupCard';
 import QuizGame from './components/QuizGame';
 import Games from './components/Games';
+import LatestAdditions from './components/LatestAdditions';
 import Repertoire from './components/Repertoire';
 import Mentors from './components/Mentors';
 import SignatureTechniques from './components/SignatureTechniques';
@@ -233,7 +236,7 @@ function MainContent() {
 
       <div className="flex-grow">
         <Routes>
-          <Route path="/" element={
+          <Route path="/" element={<>
             <section id="hero" className="relative min-h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden py-12 md:py-20">
               {/* Atmospheric background */}
               <div className="absolute inset-0 z-0">
@@ -333,7 +336,23 @@ function MainContent() {
                 </motion.div>
               </div>
             </section>
-          } />
+            <LatestAdditions
+              tabSlugs={VIDEO_TAB_SLUGS}
+              onPlay={(v) => setActiveTimelineVideo({ type: 'youtube', url: v.embedUrl, videoId: v.embedUrl, startTime: v.startTime, endTime: v.endTime })}
+            />
+            {/* 首頁直接留言，不用先找到留言板 */}
+            <section className="py-16 md:py-24 bg-dark-lighter border-t border-white/5">
+              <div className="max-w-3xl mx-auto px-6">
+                <h2 className="text-3xl md:text-4xl font-serif text-center mb-4">{t.comments.home_title}</h2>
+                <p className="text-gray-400 font-light text-center mb-8">{t.comments.welcome}</p>
+                <CommentForm />
+                <Link to="/links#comments" className="mt-6 flex items-center justify-center gap-2 text-sm text-gray-400 hover:text-gold transition-colors">
+                  {t.comments.see_all}
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </section>
+          </>} />
 
           <Route path="/about" element={
             <section id="about" className="py-12 md:py-32 bg-dark-lighter relative min-h-[calc(100vh-80px)] flex items-center">
@@ -755,488 +774,81 @@ function MainContent() {
                   transition={{ duration: 0.6, delay: 0.2 }}
                   className="flex flex-col gap-8"
                 >
-                  <a
-                    href="https://partystar.media/73149"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block p-8 border border-white/10 rounded-2xl bg-dark-lighter hover:border-gold/50 transition-all duration-300 relative overflow-hidden"
-                  >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
-                    <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
-                      <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img loading="lazy"
-                          src="https://i0.wp.com/partystar.media/wp-content/uploads/2026/10/%E6%BC%94%E5%87%BA%E5%98%89%E8%B3%93-Ponpon-2.jpg?fit=1621%2C1080&ssl=1"
-                          alt="News Article"
-                          className="w-full h-full object-cover object-top opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                      <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <NewsMeta source={t.news.source13} article={t.news.article13} />
-                        <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {splitNewsTitle(t.news.article13).title}
-                        </h3>
-                        <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
-                          {t.news.article13Desc}
-                        </p>
-                        <div className="mt-auto flex items-center text-xs text-gray-300 uppercase tracking-wider">
-                          <span>{t.news.readMore}</span>
-                          <div className="ml-3 w-6 h-[1px] bg-gray-500 group-hover:bg-gold group-hover:w-10 transition-all duration-300"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
+                  {newsArticles.map((item) => {
+                    const text = newsText(t.news, item.id);
+                    return (
+                      <Fragment key={item.id}>
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group block p-8 border border-white/10 rounded-2xl bg-dark-lighter hover:border-gold/50 transition-all duration-300 relative overflow-hidden"
+                        >
+                          <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+                          <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
+                            <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
+                              <img loading="lazy"
+                                src={item.image}
+                                alt="News Article"
+                                className={`w-full h-full object-cover ${item.imageTop ? 'object-top ' : ''}opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500`}
+                                referrerPolicy="no-referrer"
+                              />
+                            </div>
+                            <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
+                              <NewsMeta source={text.source} article={text.article} />
+                              <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
+                                {splitNewsTitle(text.article).title}
+                              </h3>
+                              <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
+                                {text.desc}
+                              </p>
+                              <div className="mt-auto flex items-center text-xs text-gray-300 uppercase tracking-wider">
+                                <span>{t.news.readMore}</span>
+                                <div className="ml-3 w-6 h-[1px] bg-gray-500 group-hover:bg-gold group-hover:w-10 transition-all duration-300"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </a>
 
-                  <a
-                    href="https://stars.udn.com/star/story/10092/9798632"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block p-8 border border-white/10 rounded-2xl bg-dark-lighter hover:border-gold/50 transition-all duration-300 relative overflow-hidden"
-                  >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
-                    <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
-                      <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img loading="lazy"
-                          src="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/10/06/35396081.jpg&M=1&s=Y&x=0&y=0&sw=1170&sh=780&sl=W&fw=800&exp=3600"
-                          alt="News Article"
-                          className="w-full h-full object-cover object-top opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                      <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <NewsMeta source={t.news.source15} article={t.news.article15} />
-                        <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {splitNewsTitle(t.news.article15).title}
-                        </h3>
-                        <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
-                          {t.news.article15Desc}
-                        </p>
-                        <div className="mt-auto flex items-center text-xs text-gray-300 uppercase tracking-wider">
-                          <span>{t.news.readMore}</span>
-                          <div className="ml-3 w-6 h-[1px] bg-gray-500 group-hover:bg-gold group-hover:w-10 transition-all duration-300"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-
-                  <a
-                    href="https://news.nextapple.com/entertainment/20261006/4F2C740F6CBBBA7E9E84EAEA727FE1C4"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block p-8 border border-white/10 rounded-2xl bg-dark-lighter hover:border-gold/50 transition-all duration-300 relative overflow-hidden"
-                  >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
-                    <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
-                      <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img loading="lazy"
-                          src="https://static-cdn.nextapple.tw/prod/2026-10/4F2C740F6CBBBA7E9E84EAEA727FE1C4/4d897bbf787a72a9bab2cf1f9ddf1848_1280.jpeg"
-                          alt="News Article"
-                          className="w-full h-full object-cover object-top opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                      <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <NewsMeta source={t.news.source14} article={t.news.article14} />
-                        <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {splitNewsTitle(t.news.article14).title}
-                        </h3>
-                        <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
-                          {t.news.article14Desc}
-                        </p>
-                        <div className="mt-auto flex items-center text-xs text-gray-300 uppercase tracking-wider">
-                          <span>{t.news.readMore}</span>
-                          <div className="ml-3 w-6 h-[1px] bg-gray-500 group-hover:bg-gold group-hover:w-10 transition-all duration-300"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-
-                  {/* 2026 臺北爵士音樂節記者會的其他報導：預設收合，只列媒體、標題、日期 */}
-                  <details className="group/more border border-white/10 rounded-2xl bg-dark-lighter overflow-hidden">
-                    <summary className="flex items-center justify-between gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden px-8 py-5 hover:bg-white/[0.02] transition-colors">
-                      <span className="flex items-start gap-3 min-w-0">
-                        <Globe className="w-4 h-4 text-gold shrink-0 mt-1.5" />
-                        <span className="flex flex-col gap-1 min-w-0">
-                          <span className="font-serif text-lg md:text-xl text-gray-200 leading-snug">{splitNewsTitle(t.news.taipeiJazz2026Event).title}</span>
-                          <span className="text-xs font-mono text-gold-light/80">
-                            {splitNewsTitle(t.news.taipeiJazz2026Event).date}・{t.news.moreCoverage}・{t.news.outletsCount.replace('{n}', String(taipeiJazz2026Coverage.length))}
-                          </span>
-                        </span>
-                      </span>
-                      <ChevronDown className="w-5 h-5 text-gray-400 shrink-0 transition-transform duration-300 group-open/more:rotate-180" />
-                    </summary>
-                    <div className="px-8 pb-6">
-                      <p className="text-xs text-gray-500 mb-3">{t.news.moreCoverageNote}</p>
-                      <ul className="divide-y divide-white/5">
-                        {taipeiJazz2026Coverage.map((item) => (
-                          <li key={item.url}>
-                            <a
-                              href={item.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="group/item flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-3"
-                            >
-                              <span className="text-xs font-mono text-gold-light/90 sm:w-36 shrink-0">{item.outlet}</span>
-                              <span className="text-sm text-gray-300 group-hover/item:text-gold transition-colors leading-relaxed flex-1">{item.title}</span>
-                              <span className="text-[11px] font-mono text-gray-500 shrink-0">{item.date}</span>
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </details>
-
-                  <a
-                    href="https://jazzguitartoday.com/2026/09/taiwianese-american-singer-and-guitarist-ponpon-chen/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block p-8 border border-white/10 rounded-2xl bg-dark-lighter hover:border-gold/50 transition-all duration-300 relative overflow-hidden"
-                  >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
-                    <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
-                      <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img loading="lazy"
-                          src="https://jazzguitartoday.com/wp-content/uploads/2026/09/IMG_2169-copy.jpeg"
-                          alt="News Article"
-                          className="w-full h-full object-cover object-top opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                      <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <NewsMeta source={t.news.source12} article={t.news.article12} />
-                        <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {splitNewsTitle(t.news.article12).title}
-                        </h3>
-                        <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
-                          {t.news.article12Desc}
-                        </p>
-                        <div className="mt-auto flex items-center text-xs text-gray-300 uppercase tracking-wider">
-                          <span>{t.news.readMore}</span>
-                          <div className="ml-3 w-6 h-[1px] bg-gray-500 group-hover:bg-gold group-hover:w-10 transition-all duration-300"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-
-                  <a
-                    href="https://www.worldjournal.com/wj/story/121360/9063230"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block p-8 border border-white/10 rounded-2xl bg-dark-lighter hover:border-gold/50 transition-all duration-300 relative overflow-hidden"
-                  >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
-                    <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
-                      <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img loading="lazy"
-                          src="https://pgw.worldjournal.com/gw/photo.php?u=https://uc.udn.com.tw/photo/wj/realtime/2025/10/11/33336910.jpg&s=Y&x=0&y=19&sw=1280&sh=852&sl=W&fw=800&exp=3600"
-                          alt="News Article"
-                          className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                      <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <NewsMeta source={t.news.source} article={t.news.article1} />
-                        <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {splitNewsTitle(t.news.article1).title}
-                        </h3>
-                        <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
-                          {t.news.article1Desc}
-                        </p>
-                        <div className="mt-auto flex items-center text-xs text-gray-300 uppercase tracking-wider">
-                          <span>{t.news.readMore}</span>
-                          <div className="ml-3 w-6 h-[1px] bg-gray-500 group-hover:bg-gold group-hover:w-10 transition-all duration-300"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-
-                  <a
-                    href="https://www.instagram.com/p/DM2TUqZTFYx/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block p-8 border border-white/10 rounded-2xl bg-dark-lighter hover:border-gold/50 transition-all duration-300 relative overflow-hidden"
-                  >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
-                    <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
-                      <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img loading="lazy"
-                          src="/heavenraven-cover.JPG"
-                          alt="News Article"
-                          className="w-full h-full object-cover object-[center_15%] opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                      <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <NewsMeta source={t.news.source10} article={t.news.article10} />
-                        <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {splitNewsTitle(t.news.article10).title}
-                        </h3>
-                        <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
-                          {t.news.article10Desc}
-                        </p>
-                        <div className="mt-auto flex items-center text-xs text-gray-300 uppercase tracking-wider">
-                          <span>{t.news.readMore}</span>
-                          <div className="ml-3 w-6 h-[1px] bg-gray-500 group-hover:bg-gold group-hover:w-10 transition-all duration-300"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-
-                  <a
-                    href="https://www.taipeitimes.com/News/taiwan/archives/2025/07/27/2003840999"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block p-8 border border-white/10 rounded-2xl bg-dark-lighter hover:border-gold/50 transition-all duration-300 relative overflow-hidden"
-                  >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
-                    <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
-                      <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img loading="lazy"
-                          src="https://img.taipeitimes.com/images/2025/07/27/P03-250727-601.jpg"
-                          alt="News Article"
-                          className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                      <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <NewsMeta source={t.news.source4} article={t.news.article4} />
-                        <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {splitNewsTitle(t.news.article4).title}
-                        </h3>
-                        <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
-                          {t.news.article4Desc}
-                        </p>
-                        <div className="mt-auto flex items-center text-xs text-gray-300 uppercase tracking-wider">
-                          <span>{t.news.readMore}</span>
-                          <div className="ml-3 w-6 h-[1px] bg-gray-500 group-hover:bg-gold group-hover:w-10 transition-all duration-300"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-
-                  <a
-                    href="https://ocacnews.net/article/403781"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block p-8 border border-white/10 rounded-2xl bg-dark-lighter hover:border-gold/50 transition-all duration-300 relative overflow-hidden"
-                  >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
-                    <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
-                      <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img loading="lazy"
-                          src="https://ocacnews.net/storage/articleImages/20250722/M2_dbff1573ef73ec0a4780d7e1726880bc.jpeg"
-                          alt="News Article"
-                          className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                      <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <NewsMeta source={t.news.source5} article={t.news.article5} />
-                        <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {splitNewsTitle(t.news.article5).title}
-                        </h3>
-                        <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
-                          {t.news.article5Desc}
-                        </p>
-                        <div className="mt-auto flex items-center text-xs text-gray-300 uppercase tracking-wider">
-                          <span>{t.news.readMore}</span>
-                          <div className="ml-3 w-6 h-[1px] bg-gray-500 group-hover:bg-gold group-hover:w-10 transition-all duration-300"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-
-                  <a
-                    href="https://ocacnews.net/article/403561"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block p-8 border border-white/10 rounded-2xl bg-dark-lighter hover:border-gold/50 transition-all duration-300 relative overflow-hidden"
-                  >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
-                    <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
-                      <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img loading="lazy"
-                          src="https://ocacnews.net/storage/articleImages/20250719/M2_yYFC1QYylcwhLOAcFiLFesVyj7ZJYaL5apEMScyD.jpg"
-                          alt="News Article"
-                          className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                      <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <NewsMeta source={t.news.source8} article={t.news.article8} />
-                        <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {splitNewsTitle(t.news.article8).title}
-                        </h3>
-                        <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
-                          {t.news.article8Desc}
-                        </p>
-                        <div className="mt-auto flex items-center text-xs text-gray-300 uppercase tracking-wider">
-                          <span>{t.news.readMore}</span>
-                          <div className="ml-3 w-6 h-[1px] bg-gray-500 group-hover:bg-gold group-hover:w-10 transition-all duration-300"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-
-                  <a
-                    href="https://www.cna.com.tw/news/amov/202507180145.aspx"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block p-8 border border-white/10 rounded-2xl bg-dark-lighter hover:border-gold/50 transition-all duration-300 relative overflow-hidden"
-                  >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
-                    <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
-                      <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img loading="lazy"
-                          src="https://imgcdn.cna.com.tw/www/webphotos/WebOg/600/20250718/1365x716_469323157184.jpg"
-                          alt="News Article"
-                          className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                      <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <NewsMeta source={t.news.source3} article={t.news.article3} />
-                        <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {splitNewsTitle(t.news.article3).title}
-                        </h3>
-                        <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
-                          {t.news.article3Desc}
-                        </p>
-                        <div className="mt-auto flex items-center text-xs text-gray-300 uppercase tracking-wider">
-                          <span>{t.news.readMore}</span>
-                          <div className="ml-3 w-6 h-[1px] bg-gray-500 group-hover:bg-gold group-hover:w-10 transition-all duration-300"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-
-                  <a
-                    href="https://shoutoutla.com/meet-ponpon-chen-singer-jazz-guitarist-songwriter/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block p-8 border border-white/10 rounded-2xl bg-dark-lighter hover:border-gold/50 transition-all duration-300 relative overflow-hidden"
-                  >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
-                    <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
-                      <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img loading="lazy"
-                          src="https://shoutoutla.s3.us-west-1.amazonaws.com/wp-content/uploads/2024/04/c-PersonalPonponChen__IMG3539_1712979648617.jpg"
-                          alt="News Article"
-                          className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                      <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <NewsMeta source={t.news.source6} article={t.news.article6} />
-                        <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {splitNewsTitle(t.news.article6).title}
-                        </h3>
-                        <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
-                          {t.news.article6Desc}
-                        </p>
-                        <div className="mt-auto flex items-center text-xs text-gray-300 uppercase tracking-wider">
-                          <span>{t.news.readMore}</span>
-                          <div className="ml-3 w-6 h-[1px] bg-gray-500 group-hover:bg-gold group-hover:w-10 transition-all duration-300"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-
-                  <a
-                    href="https://star.ettoday.net/news/1164745"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block p-8 border border-white/10 rounded-2xl bg-dark-lighter hover:border-gold/50 transition-all duration-300 relative overflow-hidden"
-                  >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
-                    <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
-                      <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img loading="lazy"
-                          src="https://cdn2.ettoday.net/images/3271/e3271688.jpg"
-                          alt="News Article"
-                          className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                      <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <NewsMeta source={t.news.source9} article={t.news.article9} />
-                        <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {splitNewsTitle(t.news.article9).title}
-                        </h3>
-                        <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
-                          {t.news.article9Desc}
-                        </p>
-                        <div className="mt-auto flex items-center text-xs text-gray-300 uppercase tracking-wider">
-                          <span>{t.news.readMore}</span>
-                          <div className="ml-3 w-6 h-[1px] bg-gray-500 group-hover:bg-gold group-hover:w-10 transition-all duration-300"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-
-                  <a
-                    href="https://www.chinatimes.com/newspapers/20160824000626-260507?chdtv"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block p-8 border border-white/10 rounded-2xl bg-dark-lighter hover:border-gold/50 transition-all duration-300 relative overflow-hidden"
-                  >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
-                    <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
-                      <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5 flex items-start justify-center">
-                        <img loading="lazy"
-                          src="https://images.chinatimes.com/newsphoto/2016-08-24/1024/BBC100_P_02_02.jpg"
-                          alt="News Article"
-                          className="w-full h-full object-cover object-top opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                      <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <NewsMeta source={t.news.source2} article={t.news.article2} />
-                        <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {splitNewsTitle(t.news.article2).title}
-                        </h3>
-                        <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
-                          {t.news.article2Desc}
-                        </p>
-                        <div className="mt-auto flex items-center text-xs text-gray-300 uppercase tracking-wider">
-                          <span>{t.news.readMore}</span>
-                          <div className="ml-3 w-6 h-[1px] bg-gray-500 group-hover:bg-gold group-hover:w-10 transition-all duration-300"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-
-                  <a
-                    href="https://news.ltn.com.tw/news/life/breakingnews/1327418"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block p-8 border border-white/10 rounded-2xl bg-dark-lighter hover:border-gold/50 transition-all duration-300 relative overflow-hidden"
-                  >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
-                    <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
-                      <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden bg-black shrink-0 border border-white/5">
-                        <img loading="lazy"
-                          src="https://img.ltn.com.tw/Upload/news/600/2015/05/24/1327418_1.jpg"
-                          alt="News Article"
-                          className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-105 duration-500"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                      <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <NewsMeta source={t.news.source11} article={t.news.article11} />
-                        <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {splitNewsTitle(t.news.article11).title}
-                        </h3>
-                        <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
-                          {t.news.article11Desc}
-                        </p>
-                        <div className="mt-auto flex items-center text-xs text-gray-300 uppercase tracking-wider">
-                          <span>{t.news.readMore}</span>
-                          <div className="ml-3 w-6 h-[1px] bg-gray-500 group-hover:bg-gold group-hover:w-10 transition-all duration-300"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
+                        {/* 2026 臺北爵士音樂節記者會的其他報導：預設收合，只列媒體、標題、日期 */}
+                        {item.id === 14 && (
+                          <details className="group/more border border-white/10 rounded-2xl bg-dark-lighter overflow-hidden">
+                            <summary className="flex items-center justify-between gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden px-8 py-5 hover:bg-white/[0.02] transition-colors">
+                              <span className="flex items-start gap-3 min-w-0">
+                                <Globe className="w-4 h-4 text-gold shrink-0 mt-1.5" />
+                                <span className="flex flex-col gap-1 min-w-0">
+                                  <span className="font-serif text-lg md:text-xl text-gray-200 leading-snug">{splitNewsTitle(t.news.taipeiJazz2026Event).title}</span>
+                                  <span className="text-xs font-mono text-gold-light/80">
+                                    {splitNewsTitle(t.news.taipeiJazz2026Event).date}・{t.news.moreCoverage}・{t.news.outletsCount.replace('{n}', String(taipeiJazz2026Coverage.length))}
+                                  </span>
+                                </span>
+                              </span>
+                              <ChevronDown className="w-5 h-5 text-gray-400 shrink-0 transition-transform duration-300 group-open/more:rotate-180" />
+                            </summary>
+                            <div className="px-8 pb-6">
+                              <p className="text-xs text-gray-500 mb-3">{t.news.moreCoverageNote}</p>
+                              <ul className="divide-y divide-white/5">
+                                {taipeiJazz2026Coverage.map((item) => (
+                                  <li key={item.url}>
+                                    <a
+                                      href={item.url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="group/item flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-3"
+                                    >
+                                      <span className="text-xs font-mono text-gold-light/90 sm:w-36 shrink-0">{item.outlet}</span>
+                                      <span className="text-sm text-gray-300 group-hover/item:text-gold transition-colors leading-relaxed flex-1">{item.title}</span>
+                                      <span className="text-[11px] font-mono text-gray-500 shrink-0">{item.date}</span>
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </details>
+                        )}
+                      </Fragment>
+                    );
+                  })}
                 </motion.div>
               </div>
             </section>
@@ -1731,14 +1343,14 @@ function MainContent() {
             </section>
 
             {/* Comments Section */}
-            <section id="comments" className="py-32 bg-dark relative">
+            <section id="comments" className="pt-28 pb-16 md:py-32 bg-dark relative">
               <div className="max-w-4xl mx-auto px-6">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-100px" }}
                   transition={{ duration: 0.6 }}
-                  className="text-center mb-16"
+                  className="text-center mb-8 md:mb-12"
                 >
                   <h2 className="text-3xl md:text-4xl font-serif mb-6 text-gold">{t.comments.title}</h2>
                   <p className="text-gray-400 font-light italic">

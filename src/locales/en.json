@@ -52,6 +52,13 @@
     "disclaimer": "An unofficial, fan-made archive. The purpose of this site is to help fans from all over the world quickly discover and understand the details of Ponpon's musical journey. Carefully curating her media coverage, radio interviews, and live performances, creating a cozy space for fans to linger and enjoy. All audio, video, and images on this site belong to their respective rights holders; this site is used solely for academic research and non-commercial promotion. For corrections, suggestions, or copyright concerns, please email: <a href=\"mailto:samlin0117@gmail.com\" class=\"text-gold hover:text-gold-light transition-colors hover:underline\">samlin0117@gmail.com</a>",
     "photoSource": "Photo Source: Ponpon's FB Page"
   },
+  "latest": {
+    "title": "Latest Additions",
+    "video": "Latest Video",
+    "press": "Latest Press & Interviews",
+    "tribute": "Latest Fan Tribute",
+    "more": "View all"
+  },
   "about": {
     "title": "About Ponpon",
     "description": "Ponpon (陳芃瑄) hails from Taipei, Taiwan, and traveled to the US to study jazz. In her musical world, instruments and the human voice blend seamlessly without clear boundaries. With her infectious vocals as a foundation, she integrates the spirit of jazz improvisation with diverse musical elements, roaming freely through melodies.\n\nBeyond her captivating charm of musical storytelling, what fascinates fans most is her ability to simultaneously utilize crystal-clear whistling, dynamic scat singing, and guitar playing during live performances. This intertwined, multi-role performance style makes every note a carrier of emotions and stories, and has gradually become her most recognizable musical signature.\n\nCurrently, Ponpon is continuing to expand her musical territory and preparing her personal musical works, showcasing a delicate yet energetic style of creation and singing."
@@ -1333,10 +1340,35 @@
   "comments": {
     "title": "Fan Lounge",
     "description": "Leave your footprints and feelings, letting this musical exchange resonate under the night sky...",
-    "welcome_title": "Want to say something to Ponpon?",
-    "welcome_p1": "Every comment is the warmest support and encouragement for Ponpon's jazz journey. You can enter a nickname and post directly below (no registration required).",
-    "welcome_p2": "You are also welcome to leave suggestions or encouragement for the webmaster here. Your feedback is the biggest motivation for the continuous updates of this site!",
-    "welcome_note": "* To maintain good quality of exchange, comments will be displayed after moderation by the webmaster. Thank you for your patience.",
+    "home_title": "Let's Talk About Ponpon",
+    "welcome": "No sign-up needed, just a nickname. This is a fan-made site, and the webmaster reads every message.",
+    "see_all": "See all messages",
+    "form": {
+      "questions": [
+        {
+          "tag": "Favorite song",
+          "q": "Which song of hers is your favorite?",
+          "hint": "The title, or why you love it..."
+        },
+        {
+          "tag": "How I found Ponpon",
+          "q": "How did you discover Ponpon?",
+          "hint": "A video, a show, a friend..."
+        },
+        {
+          "tag": "New album",
+          "q": "What are you hoping for on the new album?",
+          "hint": "A song, a style..."
+        }
+      ],
+      "placeholder": "Pick a question, or just write what you like...",
+      "content": "Message",
+      "name": "Your nickname",
+      "send": "Send",
+      "sending": "Sending...",
+      "sent": "Got it. Thank you for your message!",
+      "failed": "Your message wasn't sent. Your text is still here, so please try again in a moment."
+    },
     "tag_no_login": "No Login Required"
   },
   "repertoire": {
