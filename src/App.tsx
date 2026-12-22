@@ -14,6 +14,7 @@ import Mentors from './components/Mentors';
 import SignatureTechniques from './components/SignatureTechniques';
 import FollowerGrowth from './components/FollowerGrowth';
 import Seo from './components/Seo';
+import NewsMeta, { splitNewsTitle } from './components/NewsMeta';
 import { renderRichText } from './components/HoverImageLink';
 
 
@@ -747,12 +748,9 @@ function MainContent() {
                         />
                       </div>
                       <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <div className="flex items-center mb-4">
-                          <Globe className="w-4 h-4 text-gold mr-2" />
-                          <span className="text-xs font-mono text-gold-light tracking-widest">{t.news.source13}</span>
-                        </div>
+                        <NewsMeta source={t.news.source13} article={t.news.article13} />
                         <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {t.news.article13}
+                          {splitNewsTitle(t.news.article13).title}
                         </h3>
                         <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
                           {t.news.article13Desc}
@@ -782,12 +780,9 @@ function MainContent() {
                         />
                       </div>
                       <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <div className="flex items-center mb-4">
-                          <Globe className="w-4 h-4 text-gold mr-2" />
-                          <span className="text-xs font-mono text-gold-light tracking-widest">{t.news.source15}</span>
-                        </div>
+                        <NewsMeta source={t.news.source15} article={t.news.article15} />
                         <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {t.news.article15}
+                          {splitNewsTitle(t.news.article15).title}
                         </h3>
                         <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
                           {t.news.article15Desc}
@@ -817,12 +812,9 @@ function MainContent() {
                         />
                       </div>
                       <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <div className="flex items-center mb-4">
-                          <Globe className="w-4 h-4 text-gold mr-2" />
-                          <span className="text-xs font-mono text-gold-light tracking-widest">{t.news.source14}</span>
-                        </div>
+                        <NewsMeta source={t.news.source14} article={t.news.article14} />
                         <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {t.news.article14}
+                          {splitNewsTitle(t.news.article14).title}
                         </h3>
                         <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
                           {t.news.article14Desc}
@@ -841,9 +833,9 @@ function MainContent() {
                       <span className="flex items-start gap-3 min-w-0">
                         <Globe className="w-4 h-4 text-gold shrink-0 mt-1.5" />
                         <span className="flex flex-col gap-1 min-w-0">
-                          <span className="font-serif text-lg md:text-xl text-gray-200 leading-snug">{t.news.taipeiJazz2026Event}</span>
+                          <span className="font-serif text-lg md:text-xl text-gray-200 leading-snug">{splitNewsTitle(t.news.taipeiJazz2026Event).title}</span>
                           <span className="text-xs font-mono text-gold-light/80">
-                            {t.news.moreCoverage}・{t.news.outletsCount.replace('{n}', String(taipeiJazz2026Coverage.length))}
+                            {splitNewsTitle(t.news.taipeiJazz2026Event).date}・{t.news.moreCoverage}・{t.news.outletsCount.replace('{n}', String(taipeiJazz2026Coverage.length))}
                           </span>
                         </span>
                       </span>
@@ -887,12 +879,9 @@ function MainContent() {
                         />
                       </div>
                       <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <div className="flex items-center mb-4">
-                          <Globe className="w-4 h-4 text-gold mr-2" />
-                          <span className="text-xs font-mono text-gold-light tracking-widest">{t.news.source12}</span>
-                        </div>
+                        <NewsMeta source={t.news.source12} article={t.news.article12} />
                         <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {t.news.article12}
+                          {splitNewsTitle(t.news.article12).title}
                         </h3>
                         <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
                           {t.news.article12Desc}
@@ -922,12 +911,9 @@ function MainContent() {
                         />
                       </div>
                       <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <div className="flex items-center mb-4">
-                          <Globe className="w-4 h-4 text-gold mr-2" />
-                          <span className="text-xs font-mono text-gold-light tracking-widest">{t.news.source}</span>
-                        </div>
+                        <NewsMeta source={t.news.source} article={t.news.article1} />
                         <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {t.news.article1}
+                          {splitNewsTitle(t.news.article1).title}
                         </h3>
                         <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
                           {t.news.article1Desc}
@@ -957,12 +943,9 @@ function MainContent() {
                         />
                       </div>
                       <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <div className="flex items-center mb-4">
-                          <Globe className="w-4 h-4 text-gold mr-2" />
-                          <span className="text-xs font-mono text-gold-light tracking-widest">{t.news.source10}</span>
-                        </div>
+                        <NewsMeta source={t.news.source10} article={t.news.article10} />
                         <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {t.news.article10}
+                          {splitNewsTitle(t.news.article10).title}
                         </h3>
                         <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
                           {t.news.article10Desc}
@@ -992,12 +975,9 @@ function MainContent() {
                         />
                       </div>
                       <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <div className="flex items-center mb-4">
-                          <Globe className="w-4 h-4 text-gold mr-2" />
-                          <span className="text-xs font-mono text-gold-light tracking-widest">{t.news.source4}</span>
-                        </div>
+                        <NewsMeta source={t.news.source4} article={t.news.article4} />
                         <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {t.news.article4}
+                          {splitNewsTitle(t.news.article4).title}
                         </h3>
                         <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
                           {t.news.article4Desc}
@@ -1027,12 +1007,9 @@ function MainContent() {
                         />
                       </div>
                       <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <div className="flex items-center mb-4">
-                          <Globe className="w-4 h-4 text-gold mr-2" />
-                          <span className="text-xs font-mono text-gold-light tracking-widest">{t.news.source5}</span>
-                        </div>
+                        <NewsMeta source={t.news.source5} article={t.news.article5} />
                         <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {t.news.article5}
+                          {splitNewsTitle(t.news.article5).title}
                         </h3>
                         <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
                           {t.news.article5Desc}
@@ -1062,12 +1039,9 @@ function MainContent() {
                         />
                       </div>
                       <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <div className="flex items-center mb-4">
-                          <Globe className="w-4 h-4 text-gold mr-2" />
-                          <span className="text-xs font-mono text-gold-light tracking-widest">{t.news.source8}</span>
-                        </div>
+                        <NewsMeta source={t.news.source8} article={t.news.article8} />
                         <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {t.news.article8}
+                          {splitNewsTitle(t.news.article8).title}
                         </h3>
                         <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
                           {t.news.article8Desc}
@@ -1097,12 +1071,9 @@ function MainContent() {
                         />
                       </div>
                       <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <div className="flex items-center mb-4">
-                          <Globe className="w-4 h-4 text-gold mr-2" />
-                          <span className="text-xs font-mono text-gold-light tracking-widest">{t.news.source3}</span>
-                        </div>
+                        <NewsMeta source={t.news.source3} article={t.news.article3} />
                         <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {t.news.article3}
+                          {splitNewsTitle(t.news.article3).title}
                         </h3>
                         <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
                           {t.news.article3Desc}
@@ -1132,12 +1103,9 @@ function MainContent() {
                         />
                       </div>
                       <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <div className="flex items-center mb-4">
-                          <Globe className="w-4 h-4 text-gold mr-2" />
-                          <span className="text-xs font-mono text-gold-light tracking-widest">{t.news.source6}</span>
-                        </div>
+                        <NewsMeta source={t.news.source6} article={t.news.article6} />
                         <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {t.news.article6}
+                          {splitNewsTitle(t.news.article6).title}
                         </h3>
                         <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
                           {t.news.article6Desc}
@@ -1167,12 +1135,9 @@ function MainContent() {
                         />
                       </div>
                       <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <div className="flex items-center mb-4">
-                          <Globe className="w-4 h-4 text-gold mr-2" />
-                          <span className="text-xs font-mono text-gold-light tracking-widest">{t.news.source9}</span>
-                        </div>
+                        <NewsMeta source={t.news.source9} article={t.news.article9} />
                         <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {t.news.article9}
+                          {splitNewsTitle(t.news.article9).title}
                         </h3>
                         <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
                           {t.news.article9Desc}
@@ -1202,12 +1167,9 @@ function MainContent() {
                         />
                       </div>
                       <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <div className="flex items-center mb-4">
-                          <Globe className="w-4 h-4 text-gold mr-2" />
-                          <span className="text-xs font-mono text-gold-light tracking-widest">{t.news.source2}</span>
-                        </div>
+                        <NewsMeta source={t.news.source2} article={t.news.article2} />
                         <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {t.news.article2}
+                          {splitNewsTitle(t.news.article2).title}
                         </h3>
                         <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
                           {t.news.article2Desc}
@@ -1237,12 +1199,9 @@ function MainContent() {
                         />
                       </div>
                       <div className="flex-1 text-left flex flex-col justify-center h-full py-2">
-                        <div className="flex items-center mb-4">
-                          <Globe className="w-4 h-4 text-gold mr-2" />
-                          <span className="text-xs font-mono text-gold-light tracking-widest">{t.news.source11}</span>
-                        </div>
+                        <NewsMeta source={t.news.source11} article={t.news.article11} />
                         <h3 className="font-serif text-2xl mb-4 group-hover:text-gold transition-colors leading-snug">
-                          {t.news.article11}
+                          {splitNewsTitle(t.news.article11).title}
                         </h3>
                         <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
                           {t.news.article11Desc}
