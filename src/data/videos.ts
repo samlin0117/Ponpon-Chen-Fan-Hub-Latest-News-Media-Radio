@@ -24,6 +24,30 @@ export interface VideoInfo {
 
 const allVideos: VideoInfo[] = [
   {
+    "id": "v-Hqm2rPEhOhI",
+    "platform": "youtube",
+    "category": "p8",
+    "song": "World News Polka",
+    "title": "Ponpon Chen - \"World News Polka\" Bass Cover + TABS @MoiMusi",
+    "date": "2026-12-18",
+    "embedUrl": "Hqm2rPEhOhI",
+    "thumbnailUrl": "https://i.ytimg.com/vi/Hqm2rPEhOhI/maxresdefault.jpg",
+    "isFeatured": false,
+    "originalUrl": "https://www.youtube.com/watch?v=Hqm2rPEhOhI"
+  },
+  {
+    "id": "v-gNu6h7dOEJU",
+    "platform": "youtube",
+    "category": "p8",
+    "song": "Billie's Bounce",
+    "title": "Ponpon Chen - \"Billie's Bounce\" Guitar Solo Transcription @Anthony Brennan",
+    "date": "2026-12-16",
+    "embedUrl": "gNu6h7dOEJU",
+    "thumbnailUrl": "https://i.ytimg.com/vi/gNu6h7dOEJU/maxresdefault.jpg",
+    "isFeatured": false,
+    "originalUrl": "https://www.youtube.com/watch?v=gNu6h7dOEJU"
+  },
+  {
     "id": "v-H9GTS32gW9g",
     "platform": "youtube",
     "category": "p8",
