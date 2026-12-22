@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Youtube, Instagram, Facebook, Globe, Music, Mic2, AtSign, Menu, X, Trophy, ArrowRight, Star, Disc3, Users, TrendingUp, ChevronDown } from 'lucide-react';
+import { Youtube, Instagram, Facebook, Globe, Music, Mic2, AtSign, Menu, X, Trophy, ArrowRight, Star, Disc3, Users, TrendingUp, ChevronDown, MessageSquareText } from 'lucide-react';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import FirebaseComments from './components/FirebaseComments';
@@ -14,6 +14,7 @@ import Mentors from './components/Mentors';
 import SignatureTechniques from './components/SignatureTechniques';
 import FollowerGrowth from './components/FollowerGrowth';
 import Seo from './components/Seo';
+import { DesktopNav, MobileNav, type NavItem } from './components/NavMenu';
 import NewsMeta, { splitNewsTitle } from './components/NewsMeta';
 import { renderRichText } from './components/HoverImageLink';
 
@@ -118,6 +119,35 @@ function MainContent() {
 
   const closeMenu = () => setIsMenuOpen(false);
 
+  // 主導覽：桌機是下拉選單，手機是攤開的子項目，兩邊共用這份清單
+  const navItems: NavItem[] = [
+    { to: '/', label: t.nav.home },
+    {
+      to: '/about',
+      label: t.nav.about,
+      children: [
+        { to: '/about', label: t.about.title },
+        { to: '/signature', label: (t as any).signature.title },
+        { to: '/mentors', label: (t as any).mentors.title },
+        { to: '/repertoire', label: (t as any).repertoire.title },
+        { to: '/endorsement', label: (t as any).endorsement.title },
+        { to: '/quiz', label: t.nav.quiz },
+      ],
+    },
+    { to: '/timeline', label: t.nav.timeline },
+    { to: '/news', label: t.nav.news },
+    { to: '/interview', label: t.nav.interview },
+    { to: '/videos', label: t.nav.videos },
+    {
+      to: '/links',
+      label: t.nav.links,
+      children: [
+        { to: '/links', label: t.links.title },
+        { to: '/links#comments', label: t.nav.guestbook },
+      ],
+    },
+  ];
+
   // Scroll to top when changing route
   // 音樂推手頁開關導師視窗（/mentors ↔ /mentors/3）只是開關彈窗，不捲回頂端
   const prevPathRef = useRef(location.pathname);
@@ -128,6 +158,12 @@ function MainContent() {
     if (isMentors(prev) && isMentors(location.pathname)) return;
     window.scrollTo(0, 0);
   }, [location.pathname]);
+
+  // 帶錨點的連結（/links#comments 留言板）：換頁捲到頂端之後，再捲到指定區塊
+  // 用 location.key 而不是 hash，已經在留言板時再點一次也會捲回去
+  useEffect(() => {
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }, [location.key]);
 
   return (
     <div className="min-h-screen bg-dark text-gray-100 font-sans selection:bg-gold/30 selection:text-gold-light flex flex-col pt-20">
@@ -141,14 +177,8 @@ function MainContent() {
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-8 text-sm uppercase tracking-widest">
-            <Link to="/" className={`transition-colors ${location.pathname === '/' ? 'text-gold' : 'hover:text-gold'}`}>{t.nav.home}</Link>
-            <Link to="/about" className={`transition-colors ${location.pathname === '/about' ? 'text-gold' : 'hover:text-gold'}`}>{t.nav.about}</Link>
-            <Link to="/timeline" className={`transition-colors ${location.pathname === '/timeline' ? 'text-gold' : 'hover:text-gold'}`}>{t.nav.timeline}</Link>
-            <Link to="/news" className={`transition-colors ${location.pathname === '/news' ? 'text-gold' : 'hover:text-gold'}`}>{t.nav.news}</Link>
-            <Link to="/interview" className={`transition-colors ${location.pathname === '/interview' ? 'text-gold' : 'hover:text-gold'}`}>{t.nav.interview}</Link>
-            <Link to="/videos" className={`transition-colors ${location.pathname === '/videos' ? 'text-gold' : 'hover:text-gold'}`}>{t.nav.videos}</Link>
-            <Link to="/links" className={`transition-colors ${location.pathname === '/links' ? 'text-gold' : 'hover:text-gold'}`}>{t.nav.links}</Link>
+          <div className="hidden lg:flex items-center space-x-5 xl:space-x-8 text-sm uppercase tracking-widest whitespace-nowrap">
+            <DesktopNav items={navItems} />
           </div>
 
           <div className="flex items-center space-x-4">
@@ -170,7 +200,7 @@ function MainContent() {
 
             {/* Mobile Hamburger Button */}
             <button
-              className="md:hidden text-gray-300 hover:text-gold p-2 transition-colors ml-4 focus:outline-none"
+              className="lg:hidden text-gray-300 hover:text-gold p-2 transition-colors ml-4 focus:outline-none"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -188,16 +218,10 @@ function MainContent() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-dark/95 backdrop-blur-xl pt-24 pb-12 px-6 md:hidden flex flex-col items-center space-y-6 overflow-y-auto"
+            className="fixed inset-0 z-40 bg-dark/95 backdrop-blur-xl pt-24 pb-12 px-6 lg:hidden flex flex-col items-center space-y-6 overflow-y-auto"
           >
-            <div className="flex flex-col items-center space-y-8 w-full max-w-sm mt-8">
-              <Link to="/" onClick={closeMenu} className={`text-xl uppercase tracking-[0.2em] w-full text-center py-3 border-b border-white/5 transition-colors ${location.pathname === '/' ? 'text-gold' : 'text-gray-300 hover:text-gold'}`}>{t.nav.home}</Link>
-              <Link to="/about" onClick={closeMenu} className={`text-xl uppercase tracking-[0.2em] w-full text-center py-3 border-b border-white/5 transition-colors ${location.pathname === '/about' ? 'text-gold' : 'text-gray-300 hover:text-gold'}`}>{t.nav.about}</Link>
-              <Link to="/timeline" onClick={closeMenu} className={`text-xl uppercase tracking-[0.2em] w-full text-center py-3 border-b border-white/5 transition-colors ${location.pathname === '/timeline' ? 'text-gold' : 'text-gray-300 hover:text-gold'}`}>{t.nav.timeline}</Link>
-              <Link to="/news" onClick={closeMenu} className={`text-xl uppercase tracking-[0.2em] w-full text-center py-3 border-b border-white/5 transition-colors ${location.pathname === '/news' ? 'text-gold' : 'text-gray-300 hover:text-gold'}`}>{t.nav.news}</Link>
-              <Link to="/interview" onClick={closeMenu} className={`text-xl uppercase tracking-[0.2em] w-full text-center py-3 border-b border-white/5 transition-colors ${location.pathname === '/interview' ? 'text-gold' : 'text-gray-300 hover:text-gold'}`}>{t.nav.interview}</Link>
-              <Link to="/videos" onClick={closeMenu} className={`text-xl uppercase tracking-[0.2em] w-full text-center py-3 border-b border-white/5 transition-colors ${location.pathname === '/videos' ? 'text-gold' : 'text-gray-300 hover:text-gold'}`}>{t.nav.videos}</Link>
-              <Link to="/links" onClick={closeMenu} className={`text-xl uppercase tracking-[0.2em] w-full text-center py-3 transition-colors ${location.pathname === '/links' ? 'text-gold' : 'text-gray-300 hover:text-gold'}`}>{t.nav.links}</Link>
+            <div className="flex flex-col items-center w-full max-w-sm">
+              <MobileNav items={navItems} onNavigate={closeMenu} />
 
               <div className="pt-8 w-full flex justify-center opacity-70">
                 <img src="https://visitor-badge.laobi.icu/badge?page_id=ponponchen.com&left_color=gray&right_color=goldenrod&left_text=VISITORS" alt="Visitors" className="h-6" />
@@ -1787,6 +1811,10 @@ function MainContent() {
 
       {/* Footer */}
       <footer className="py-8 text-center border-t border-white/5 text-gray-500 text-sm">
+        <Link to="/links#comments" className="inline-flex items-center gap-2 mb-5 px-5 py-2.5 rounded-full border border-gold/30 text-gold-light hover:border-gold hover:text-gold transition-colors">
+          <MessageSquareText className="w-4 h-4" />
+          <span>{t.nav.guestbook}</span>
+        </Link>
         <p>&copy; {new Date().getFullYear()} Ponpon Chen Fan Site &middot; Unofficial &bull; Built by Sam Lin</p>
         <p className="mt-2 text-xs text-gray-600">All rights to content belong to their respective owners.</p>
       </footer>
