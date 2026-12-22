@@ -181,9 +181,9 @@ const Repertoire: React.FC = () => {
             <Disc3 className="w-10 h-10 text-gold animate-[spin_10s_linear_infinite]" />
             <div className="absolute inset-0 bg-gold/20 rounded-full blur-md -z-10"></div>
           </div>
-          <h2 className="text-3xl md:text-5xl font-serif mb-6 text-white tracking-wider">
+          <h1 className="text-3xl md:text-5xl font-serif mb-6 text-white tracking-wider">
             {repoTranslations.title || 'Jazz Repertoire'}
-          </h2>
+          </h1>
           <p className="text-gray-400 font-light max-w-2xl mx-auto leading-relaxed text-lg mb-10">
             {repoTranslations.description}
           </p>

@@ -63,6 +63,7 @@ function MainContent() {
     return p;
   }, { replace: true });
   const [activeYearTab, setActiveYearTab] = useState('all');
+  const [activeNewsYear, setActiveNewsYear] = useState('all');
   const [activeSongTab, setActiveSongTab] = useState('all');
   const [activeTimelineVideo, setActiveTimelineVideo] = useState<{type: 'youtube' | 'facebook', url: string, videoId?: string, startTime?: number, endTime?: number} | null>(null);
   const location = useLocation();
@@ -123,6 +124,13 @@ function MainContent() {
   const closeMenu = () => setIsMenuOpen(false);
 
   // 主導覽：桌機是下拉選單，手機是攤開的子項目，兩邊共用這份清單
+  // 新聞頁的年份按鈕由文章日期自動產生；2024 以前每年只有一兩篇，合成一個按鈕
+  const newsYearOf = (id: number) => {
+    const year = splitNewsTitle(newsText(t.news, id).article).date.slice(0, 4);
+    return year > '2024' ? year : 'earlier';
+  };
+  const newsYears = ['all', ...new Set(newsArticles.map(({ id }) => newsYearOf(id)))];
+
   const navItems: NavItem[] = [
     { to: '/', label: t.nav.home },
     {
@@ -366,7 +374,7 @@ function MainContent() {
                     <Mic2 className="w-5 h-5 text-gold group-hover:rotate-12 transition-transform" />
                     <span>{(t as any).signature?.title || '特色技巧'}</span>
                     {/* Tooltip */}
-                    <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-300 w-64 p-4 bg-dark/95 backdrop-blur-md border border-white/10 rounded-xl text-gray-300 text-xs font-normal leading-relaxed text-center shadow-2xl scale-95 group-hover:scale-100 origin-top">
+                    <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-full mt-3 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-300 w-64 p-4 bg-dark/95 backdrop-blur-md border border-white/10 rounded-xl text-gray-300 text-xs font-normal leading-relaxed text-center shadow-2xl scale-95 group-hover:scale-100 origin-top">
                       <span dangerouslySetInnerHTML={{ __html: ((t as any).signature?.description || (t as any).signature?.intro || '').split('<br/>')[0] }} />
                     </div>
                   </Link>
@@ -377,7 +385,7 @@ function MainContent() {
                     <Trophy className="w-5 h-5 text-gold group-hover:rotate-12 transition-transform" />
                     <span>{t.nav.quiz}</span>
                     {/* Tooltip */}
-                    <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-300 w-64 p-4 bg-dark/95 backdrop-blur-md border border-white/10 rounded-xl text-gray-300 text-xs font-normal leading-relaxed text-center shadow-2xl scale-95 group-hover:scale-100 origin-top">
+                    <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-full mt-3 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-300 w-64 p-4 bg-dark/95 backdrop-blur-md border border-white/10 rounded-xl text-gray-300 text-xs font-normal leading-relaxed text-center shadow-2xl scale-95 group-hover:scale-100 origin-top">
                       <span dangerouslySetInnerHTML={{ __html: ((t as any).quiz?.description || '').split('<br/>')[0] }} />
                     </div>
                   </Link>
@@ -388,7 +396,7 @@ function MainContent() {
                     <Star className="w-5 h-5 text-gold group-hover:rotate-12 transition-transform" />
                     <span>{(t as any).endorsement?.title || 'Notable Mentions'}</span>
                     {/* Tooltip */}
-                    <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-300 w-64 p-4 bg-dark/95 backdrop-blur-md border border-white/10 rounded-xl text-gray-300 text-xs font-normal leading-relaxed text-center shadow-2xl scale-95 group-hover:scale-100 origin-top">
+                    <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-full mt-3 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-300 w-64 p-4 bg-dark/95 backdrop-blur-md border border-white/10 rounded-xl text-gray-300 text-xs font-normal leading-relaxed text-center shadow-2xl scale-95 group-hover:scale-100 origin-top">
                       {(t as any).endorsement?.page_desc}
                     </div>
                   </Link>
@@ -399,7 +407,7 @@ function MainContent() {
                     <Disc3 className="w-5 h-5 text-gold group-hover:animate-spin transition-transform" />
                     <span>{(t as any).repertoire?.title || 'Jazz Repertoire'}</span>
                     {/* Tooltip */}
-                    <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-300 w-64 p-4 bg-dark/95 backdrop-blur-md border border-white/10 rounded-xl text-gray-300 text-xs font-normal leading-relaxed text-center shadow-2xl scale-95 group-hover:scale-100 origin-top">
+                    <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-full mt-3 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-300 w-64 p-4 bg-dark/95 backdrop-blur-md border border-white/10 rounded-xl text-gray-300 text-xs font-normal leading-relaxed text-center shadow-2xl scale-95 group-hover:scale-100 origin-top">
                       {(t as any).repertoire?.description}
                     </div>
                   </Link>
@@ -410,7 +418,7 @@ function MainContent() {
                     <Users className="w-5 h-5 text-gold group-hover:-translate-y-1 transition-transform" />
                     <span>{(t as any).mentors?.title || '音樂推手'}</span>
                     {/* Tooltip */}
-                    <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-300 w-64 p-4 bg-dark/95 backdrop-blur-md border border-white/10 rounded-xl text-gray-300 text-xs font-normal leading-relaxed text-center shadow-2xl scale-95 group-hover:scale-100 origin-top">
+                    <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-full mt-3 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-300 w-64 p-4 bg-dark/95 backdrop-blur-md border border-white/10 rounded-xl text-gray-300 text-xs font-normal leading-relaxed text-center shadow-2xl scale-95 group-hover:scale-100 origin-top">
                       <span dangerouslySetInnerHTML={{ __html: ((t as any).mentors?.description || '').split('<br/>')[0] }} />
                     </div>
                   </Link>
@@ -424,7 +432,7 @@ function MainContent() {
                   className="text-center"
                 >
                   <Mic2 className="w-8 h-8 text-gold mx-auto mb-6 opacity-80" />
-                  <h2 className="text-3xl md:text-4xl font-serif mb-10 text-center">{t.about.title}</h2>
+                  <h1 className="text-3xl md:text-4xl font-serif mb-10 text-center">{t.about.title}</h1>
                   <p className="text-gray-300 leading-loose text-lg font-light md:text-xl text-left whitespace-pre-wrap max-w-3xl mx-auto">
                     {t.about.description}
                   </p>
@@ -469,7 +477,7 @@ function MainContent() {
                 >
                   <div className="text-center mb-16">
                     <Star className="w-8 h-8 text-gold mx-auto mb-6 opacity-80" />
-                    <h2 className="text-3xl md:text-4xl font-serif mb-4">{(t as any).endorsement?.title}</h2>
+                    <h1 className="text-3xl md:text-4xl font-serif mb-4">{(t as any).endorsement?.title}</h1>
                     <p className="text-gray-400 font-light">{(t as any).endorsement?.page_desc}</p>
                   </div>
 
@@ -613,7 +621,7 @@ function MainContent() {
                 >
                   <div className="text-center mb-20">
                     <span className="text-xs font-mono text-gold tracking-[0.3em] uppercase mb-4 block">{(t as any).changelog?.subtitle}</span>
-                    <h2 className="text-3xl md:text-5xl font-serif mb-6">{(t as any).changelog?.title}</h2>
+                    <h1 className="text-3xl md:text-5xl font-serif mb-6">{(t as any).changelog?.title}</h1>
                     <p className="text-gray-400 font-light max-w-lg mx-auto">{(t as any).changelog?.description}</p>
                   </div>
 
@@ -656,7 +664,7 @@ function MainContent() {
                   transition={{ duration: 0.6 }}
                   className="text-center mb-16"
                 >
-                  <h2 className="text-3xl md:text-4xl font-serif mb-6">{t.timeline.title}</h2>
+                  <h1 className="text-3xl md:text-4xl font-serif mb-6">{t.timeline.title}</h1>
                   <p className="text-gray-400 font-light max-w-xl mx-auto mb-8">{t.timeline.description}</p>
 
                   {/* Filter Buttons */}
@@ -763,8 +771,24 @@ function MainContent() {
                   transition={{ duration: 0.6 }}
                   className="text-center mb-16"
                 >
-                  <h2 className="text-3xl md:text-4xl font-serif mb-6">{t.news.title}</h2>
+                  <h1 className="text-3xl md:text-4xl font-serif mb-6">{t.news.title}</h1>
                   <p className="text-gray-400 font-light">{t.news.description}</p>
+                  <div className="flex flex-wrap justify-center gap-2 md:gap-4 mt-8">
+                    {newsYears.map(year => (
+                      <button
+                        key={year}
+                        type="button"
+                        aria-pressed={activeNewsYear === year}
+                        onClick={() => setActiveNewsYear(year)}
+                        className={`px-4 py-2 rounded-full whitespace-nowrap text-xs md:text-sm font-medium transition-all duration-300 ${activeNewsYear === year
+                            ? 'bg-white/20 text-white shadow-lg'
+                            : 'bg-dark-lighter border border-white/10 text-gray-400 hover:text-white hover:border-white/30'
+                          }`}
+                      >
+                        {year === 'all' ? t.videos.filterAllYears : year === 'earlier' ? t.news.earlier : year}
+                      </button>
+                    ))}
+                  </div>
                 </motion.div>
 
                 <motion.div
@@ -774,7 +798,7 @@ function MainContent() {
                   transition={{ duration: 0.6, delay: 0.2 }}
                   className="flex flex-col gap-8"
                 >
-                  {newsArticles.map((item) => {
+                  {newsArticles.filter(({ id }) => activeNewsYear === 'all' || newsYearOf(id) === activeNewsYear).map((item) => {
                     const text = newsText(t.news, item.id);
                     return (
                       <Fragment key={item.id}>
@@ -864,7 +888,7 @@ function MainContent() {
                   viewport={{ once: true, margin: "-100px" }}
                   transition={{ duration: 0.6 }}
                 >
-                  <h2 className="text-3xl md:text-4xl font-serif mb-6">{t.interview.title}</h2>
+                  <h1 className="text-3xl md:text-4xl font-serif mb-6">{t.interview.title}</h1>
                   <p className="text-gray-400 mb-12 font-light">{t.interview.description}</p>
 
                   <div className="flex flex-col gap-8 w-full max-w-4xl mx-auto">
@@ -1065,7 +1089,7 @@ function MainContent() {
                   viewport={{ once: true, margin: "-100px" }}
                   transition={{ duration: 0.6 }}
                 >
-                  <h2 className="text-3xl md:text-4xl font-serif mb-6">{t.videos.title}</h2>
+                  <h1 className="text-3xl md:text-4xl font-serif mb-6">{t.videos.title}</h1>
                   <p className="text-gray-400 mb-8 font-light">{t.videos.description}</p>
 
                   {/* Filter Tabs */}
@@ -1285,7 +1309,7 @@ function MainContent() {
                   viewport={{ once: true, margin: "-100px" }}
                   transition={{ duration: 0.6 }}
                 >
-                  <h2 className="text-3xl md:text-4xl font-serif mb-16">{t.links.title}</h2>
+                  <h1 className="text-3xl md:text-4xl font-serif mb-16">{t.links.title}</h1>
 
                   <div className="flex flex-wrap justify-center gap-4 md:gap-6">
                     <a

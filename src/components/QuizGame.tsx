@@ -126,7 +126,7 @@ export default function QuizGame() {
               <div className="inline-block p-4 bg-gold/10 rounded-2xl mb-6">
                 <Trophy className="w-12 h-12 text-gold" />
               </div>
-              <h2 className="text-3xl md:text-4xl font-serif text-gold mb-6">{quizTranslations?.title || 'Ponpon Quiz'}</h2>
+              <h1 className="text-3xl md:text-4xl font-serif text-gold mb-6">{quizTranslations?.title || 'Ponpon Quiz'}</h1>
               <p className="text-gray-300 text-lg mb-10 leading-relaxed" dangerouslySetInnerHTML={{ __html: quizTranslations?.description || 'Test your knowledge!' }} />
               <button 
                 onClick={startBatch}

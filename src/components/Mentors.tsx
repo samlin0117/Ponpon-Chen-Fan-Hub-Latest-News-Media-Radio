@@ -179,7 +179,7 @@ const Mentors = () => {
         >
           <div className="text-left mb-16">
             <Users className="w-8 h-8 text-gold mb-6 opacity-80" />
-            <h2 className="text-3xl md:text-4xl font-serif mb-6">{mentorsData.title}</h2>
+            <h1 className="text-3xl md:text-4xl font-serif mb-6">{mentorsData.title}</h1>
             <p className="text-gray-400 font-light max-w-2xl leading-relaxed" dangerouslySetInnerHTML={{ __html: mentorsData.description }}></p>
           </div>
 
