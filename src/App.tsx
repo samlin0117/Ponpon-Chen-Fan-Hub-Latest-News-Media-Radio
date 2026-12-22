@@ -1447,10 +1447,13 @@ function MainContent() {
 
       {/* Footer */}
       <footer className="py-8 text-center border-t border-white/5 text-gray-500 text-sm">
-        <Link to="/links#comments" className="inline-flex items-center gap-2 mb-5 px-5 py-2.5 rounded-full border border-gold/30 text-gold-light hover:border-gold hover:text-gold transition-colors">
-          <MessageSquareText className="w-4 h-4" />
-          <span>{t.nav.guestbook}</span>
-        </Link>
+        {/* 首頁已有留言欄和「看大家的留言」，留言板本身在 /links，這兩頁不重複放 */}
+        {!/^\/(links\/?)?$/.test(location.pathname) && (
+          <Link to="/links#comments" className="inline-flex items-center gap-2 mb-5 px-5 py-2.5 rounded-full border border-gold/30 text-gold-light hover:border-gold hover:text-gold transition-colors">
+            <MessageSquareText className="w-4 h-4" />
+            <span>{t.nav.guestbook}</span>
+          </Link>
+        )}
         <p>&copy; {new Date().getFullYear()} Ponpon Chen Fan Site &middot; Unofficial &bull; Built by Sam Lin</p>
         <p className="mt-2 text-xs text-gray-600">All rights to content belong to their respective owners.</p>
       </footer>
