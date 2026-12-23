@@ -5,19 +5,19 @@ import { awards, type AwardStatus } from '../data/awards';
 const LABELS = {
   zh: {
     heading: '從少年舞台，到國際爵士。',
-    intro: '國中時，Ponpon 就在歌唱與演藝選拔中得獎；多年後，她帶著吉他與歌聲來到洛杉磯，成為 Gibson 的焦點藝術家。',
+    intro: '這裡整理 Ponpon 一路走來的重要獎項與榮譽。相信未來她會持續創造更多紀錄，本頁也將持續記錄。',
     date: '日期', award: '獎項', category: '類別', result: '結果', region: '地區',
     won: '得獎', nominated: '入圍', honor: '榮譽',
   },
   en: {
     heading: 'From teenage stages to international jazz.',
-    intro: 'Ponpon earned honors in singing and performing competitions while still in junior high. Years later, she took her guitar and voice to Los Angeles and became a Gibson Spotlight Artist.',
+    intro: "A record of the major awards and honors along Ponpon's journey. We believe there are many more to come, and we will keep adding them here.",
     date: 'Date', award: 'Award', category: 'Category', result: 'Result', region: 'Region',
     won: 'Won', nominated: 'Nominated', honor: 'Honor',
   },
   ja: {
     heading: '少女時代のステージから、世界のジャズへ。',
-    intro: '中学時代に歌唱と芸能のコンテストで受賞したPonpon。その後、ギターと歌声を携えてロサンゼルスへ渡り、Gibsonの注目アーティストに選ばれました。',
+    intro: 'Ponponがこれまでの歩みの中で手にした、主な受賞と栄誉をまとめたページです。これからも新たな記録が生まれることを信じて、随時更新していきます。',
     date: '日付', award: '賞', category: '部門', result: '結果', region: '地域',
     won: '受賞', nominated: 'ノミネート', honor: '栄誉',
   },
@@ -43,7 +43,7 @@ export const AwardsRecord: FC<{ lang: 'zh' | 'en' | 'ja' }> = ({ lang }) => {
     <div className="max-w-4xl mx-auto relative z-10">
       <div className="text-center mb-10">
         <h2 className="text-2xl md:text-3xl font-serif text-gold-light mb-4">{l.heading}</h2>
-        <p className="text-gray-400 font-light leading-relaxed max-w-2xl mx-auto">{l.intro}</p>
+        <p className="text-gray-400 font-light leading-relaxed max-w-2xl mx-auto text-balance">{l.intro}</p>
         <div className="flex justify-center gap-10 mt-8">
           {counts.map(({ status, n }) => (
             <div key={status}>

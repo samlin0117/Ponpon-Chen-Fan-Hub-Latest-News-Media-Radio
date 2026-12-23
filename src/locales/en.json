@@ -440,6 +440,11 @@
     "description": "Chronicle of major feature updates and content revisions.",
     "items": [
       {
+        "date": "2026.12.23",
+        "title": "Awards & Honors record added",
+        "content": "The Milestones page now has an Awards & Honors section, a record of the major awards and honors along Ponpon's journey. We will keep adding to it."
+      },
+      {
         "date": "2026.11.06",
         "title": "Ponpon Game Room added",
         "content": "The home page now links to the Ponpon Game Room, starting with its first game, Bubble Band. More fun games will be added over time."
