@@ -16,6 +16,7 @@ import Repertoire from './components/Repertoire';
 import Mentors from './components/Mentors';
 import SignatureTechniques from './components/SignatureTechniques';
 import FollowerGrowth from './components/FollowerGrowth';
+import { AwardsRecord } from './components/AwardsRecord';
 import Seo from './components/Seo';
 import { DesktopNav, MobileNav, type NavItem } from './components/NavMenu';
 import NewsMeta, { splitNewsTitle } from './components/NewsMeta';
@@ -43,7 +44,7 @@ const VIDEO_TAB_SLUGS: Record<string, string> = {
 function MainContent() {
   const { t, lang, setLang } = useTranslation();
   const playerTitle = lang === 'en' ? 'Video player' : lang === 'ja' ? '動画プレーヤー' : '影片播放器';
-  const [timelineFilter, setTimelineFilter] = useState<'all' | 'first' | 'album' | 'followers'>('all');
+  const [timelineFilter, setTimelineFilter] = useState<'all' | 'first' | 'award' | 'album' | 'followers'>('all');
   const timelineItems = t.timelineItems as any[];
   const filteredTimelineItems = (() => {
     const result = timelineItems.filter(item => {
@@ -698,6 +699,16 @@ function MainContent() {
                       {(t.timeline as any).filterFirst || '解鎖第一次'}
                     </button>
                     <button
+                      onClick={() => setTimelineFilter('award')}
+                      className={`px-6 py-2 rounded-full border transition-colors flex items-center gap-2 ${timelineFilter === 'award'
+                          ? 'bg-gold/20 border-gold text-gold-light'
+                          : 'border-white/20 text-gray-400 hover:border-white/50 hover:text-gray-200'
+                        }`}
+                    >
+                      <Trophy className="w-4 h-4" />
+                      {t.timeline.filterAwards}
+                    </button>
+                    <button
                       onClick={() => setTimelineFilter('followers')}
                       className={`px-6 py-2 rounded-full border transition-colors flex items-center gap-2 ${timelineFilter === 'followers'
                           ? 'bg-gold/20 border-gold text-gold-light'
@@ -713,6 +724,8 @@ function MainContent() {
                 {/* Timeline Container */}
                 {timelineFilter === 'followers' ? (
                   <FollowerGrowth />
+                ) : timelineFilter === 'award' ? (
+                  <AwardsRecord lang={lang} />
                 ) : (
                 <div className="relative max-w-3xl mx-auto">
                   {/* The vertical connector line */}

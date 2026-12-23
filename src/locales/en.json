@@ -24,6 +24,7 @@
     "description": "Ponpon's musical journey from her roots to the international stage",
     "filterAll": "All Milestones",
     "filterFirst": "Unlock 'Firsts'",
+    "filterAwards": "Awards & Honors",
     "filterFollowers": "IG Follower Growth"
   },
   "followerGrowth": {
@@ -1066,7 +1067,7 @@
       },
       {
         "id": 43,
-        "question": "In 2026, Ponpon was invited to become the annual Spotlight Artist for which world-renowned instrument brand?",
+        "question": "In August 2026, Ponpon was selected as the Spotlight Artist of the month by which world-renowned instrument brand?",
         "options": [
           "Fender",
           "Martin",
@@ -1074,7 +1075,7 @@
           "PRS"
         ],
         "correctAnswer": 2,
-        "explanation": "In 2026, Ponpon's exceptional guitar talent was recognized by the world's top guitar brand Gibson, and she was invited to become Gibson's Spotlight Artist of the Year."
+        "explanation": "In August 2026, Ponpon's exceptional guitar talent was recognized by the world's top guitar brand Gibson, and she was selected as Gibson's August Spotlight Artist."
       },
       {
         "id": 44,
@@ -1650,8 +1651,8 @@
     },
     {
       "year": "2026",
-      "title": "Gibson Spotlight Artist & Debut Album Completed",
-      "desc": "Synthesizing a decade of musical depth and her US experiences, she completed the recording and post-production of her debut English jazz studio album, slated for release in the first half of 2027 to open a new chapter in her career. That same year, her exceptional guitar skills were recognized by the world's top guitar brand, inviting her to be <a href='https://www.gibson.com/blogs/gibson-gazette/ponpon-joins-the-gibson-artist-spotlight-program' target='_blank' rel='noopener noreferrer' class='text-gold hover:text-gold-light hover:underline transition-colors'><strong>Gibson</strong>'s 2026 Spotlight Artist</a>, showcasing the international impact of a new-generation jazz diva.<a href=\"https://www.youtube.com/watch?v=VeCMKd4rd6w\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-gold hover:text-gold-light hover:underline transition-colors whitespace-nowrap ml-1\">➜ Watch the Gibson interview</a><br/><br/>In October she brought her own band home to Taiwan for the first time, playing the 20th-anniversary Taipei Jazz Festival; her homecoming press event drew coverage from more than twenty outlets.<a href=\"https://www.youtube.com/watch?v=Ij3FLtfR8-0\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-gold hover:text-gold-light hover:underline transition-colors whitespace-nowrap ml-1\">➜ Watch the TVBS News report</a><br/><br/>The same year, she successfully completed her first Asia tour, \"Ponpon Asia Tour 2026\", playing [HOVER_IMG:Taipei, Kaohsiung, Hong Kong, and Tokyo|/asia-tour-2026.jpg|https://www.facebook.com/photo/?fbid=1893003618683229&set=a.482592819724323].",
+      "title": "Gibson's August Spotlight Artist & Debut Album Completed",
+      "desc": "Synthesizing a decade of musical depth and her US experiences, she completed the recording and post-production of her debut English jazz studio album, slated for release in the first half of 2027 to open a new chapter in her career. That same year, her exceptional guitar skills were recognized by the world's top guitar brand, which selected her as <a href='https://www.gibson.com/blogs/gibson-gazette/ponpon-joins-the-gibson-artist-spotlight-program' target='_blank' rel='noopener noreferrer' class='text-gold hover:text-gold-light hover:underline transition-colors'><strong>Gibson</strong>'s August 2026 Spotlight Artist</a>, showcasing the international impact of a new-generation jazz diva.<a href=\"https://www.youtube.com/watch?v=VeCMKd4rd6w\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-gold hover:text-gold-light hover:underline transition-colors whitespace-nowrap ml-1\">➜ Watch the Gibson interview</a><br/><br/>In October she brought her own band home to Taiwan for the first time, playing the 20th-anniversary Taipei Jazz Festival; her homecoming press event drew coverage from more than twenty outlets.<a href=\"https://www.youtube.com/watch?v=Ij3FLtfR8-0\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-gold hover:text-gold-light hover:underline transition-colors whitespace-nowrap ml-1\">➜ Watch the TVBS News report</a><br/><br/>The same year, she successfully completed her first Asia tour, \"Ponpon Asia Tour 2026\", playing [HOVER_IMG:Taipei, Kaohsiung, Hong Kong, and Tokyo|/asia-tour-2026.jpg|https://www.facebook.com/photo/?fbid=1893003618683229&set=a.482592819724323].",
       "category": "normal"
     }
   ],
