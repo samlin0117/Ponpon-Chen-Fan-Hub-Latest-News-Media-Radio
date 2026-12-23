@@ -154,16 +154,16 @@
     },
     "/endorsement": {
       "zh": {
-        "title": "名人推薦｜Ponpon Chen (陳芃瑄) 粉絲典藏館",
-        "description": "各界名人對 Ponpon Chen (陳芃瑄) 音樂表現的公開讚譽與推薦，收錄國際爵士樂手與各領域人士的評價。"
+        "title": "各界推薦｜Ponpon Chen (陳芃瑄) 粉絲典藏館",
+        "description": "各界對 Ponpon Chen (陳芃瑄) 音樂的讚譽與推薦，收錄國際爵士樂手、各領域名人的評價，以及樂評與部落格文章。"
       },
       "en": {
-        "title": "Notable Praise｜Ponpon Chen Fan Hub & Archive",
-        "description": "Public praise and recommendations for Ponpon Chen's music, from international jazz musicians and notable figures in other fields."
+        "title": "Praise & Reviews｜Ponpon Chen Fan Hub & Archive",
+        "description": "Praise for Ponpon Chen's music from international jazz musicians and notable figures in other fields, plus reviews and blog articles."
       },
       "ja": {
-        "title": "著名人からの賛辞｜Ponpon Chen (陳芃瑄)",
-        "description": "各界の著名人からPonpon Chen (陳芃瑄) の音楽に寄せられた賛辞や評価を紹介。ジャズミュージシャンをはじめ、さまざまな分野の人々の声を収録しています。"
+        "title": "各界からの推薦・レビュー｜Ponpon Chen (陳芃瑄)",
+        "description": "Ponpon Chen (陳芃瑄) の音楽に寄せられた賛辞や評価を紹介。ジャズミュージシャンや各界の著名人の声に加え、レビューやブログ記事も収録しています。"
       }
     },
     "/quiz": {

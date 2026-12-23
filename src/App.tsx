@@ -17,6 +17,7 @@ import Mentors from './components/Mentors';
 import SignatureTechniques from './components/SignatureTechniques';
 import FollowerGrowth from './components/FollowerGrowth';
 import { AwardsRecord } from './components/AwardsRecord';
+import { ReviewList } from './components/ReviewList';
 import Seo from './components/Seo';
 import { DesktopNav, MobileNav, type NavItem } from './components/NavMenu';
 import NewsMeta, { splitNewsTitle } from './components/NewsMeta';
@@ -58,6 +59,8 @@ function MainContent() {
   // 影音專區的分頁記在網址上（例如 /videos?tab=tributes），分享連結可以直接打開指定分頁
   const [searchParams, setSearchParams] = useSearchParams();
   const activeVideoTab = Object.keys(VIDEO_TAB_SLUGS).find(id => VIDEO_TAB_SLUGS[id] === searchParams.get('tab')) || 'p1';
+  // 「各界推薦」頁的分頁：名人推薦（預設）、樂評與部落格（內容在 src/data/reviews.ts）
+  const endorsementTab = searchParams.get('tab') === 'reviews' ? 'reviews' : '';
   const setActiveVideoTab = (id: string) => setSearchParams(prev => {
     const p = new URLSearchParams(prev);
     if (id === 'p1') p.delete('tab'); else p.set('tab', VIDEO_TAB_SLUGS[id]);
@@ -395,7 +398,7 @@ function MainContent() {
                     className="relative flex items-center gap-3 px-6 py-3 bg-gold/10 hover:bg-gold/20 border border-gold/40 rounded-2xl text-gold-light text-sm font-bold tracking-widest transition-all hover:scale-105 shadow-[0_0_15px_rgba(212,175,55,0.1)] hover:shadow-gold/20 group"
                   >
                     <Star className="w-5 h-5 text-gold group-hover:rotate-12 transition-transform" />
-                    <span>{(t as any).endorsement?.title || 'Notable Mentions'}</span>
+                    <span>{(t as any).endorsement?.title || 'Praise & Reviews'}</span>
                     {/* Tooltip */}
                     <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-full mt-3 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-300 w-64 p-4 bg-dark/95 backdrop-blur-md border border-white/10 rounded-xl text-gray-300 text-xs font-normal leading-relaxed text-center shadow-2xl scale-95 group-hover:scale-100 origin-top">
                       {(t as any).endorsement?.page_desc}
@@ -476,12 +479,31 @@ function MainContent() {
                   viewport={{ once: true, margin: "-100px" }}
                   transition={{ duration: 0.6 }}
                 >
-                  <div className="text-center mb-16">
+                  <div className="text-center mb-10">
                     <Star className="w-8 h-8 text-gold mx-auto mb-6 opacity-80" />
                     <h1 className="text-3xl md:text-4xl font-serif mb-4">{(t as any).endorsement?.title}</h1>
                     <p className="text-gray-400 font-light">{(t as any).endorsement?.page_desc}</p>
                   </div>
 
+                  {/* 兩個分頁並排；分頁記在網址上（/endorsement?tab=reviews），方便分享 */}
+                  <div className="flex flex-wrap justify-center gap-2 md:gap-4 mb-12">
+                    {([['', 'notable_heading'], ['reviews', 'reviews_heading']] as const).map(([tab, label]) => (
+                      <button
+                        key={label}
+                        type="button"
+                        aria-pressed={endorsementTab === tab}
+                        onClick={() => setSearchParams(tab ? { tab } : {}, { replace: true, preventScrollReset: true })}
+                        className={`px-4 md:px-6 py-2.5 rounded-full text-sm font-medium md:tracking-wider transition-all duration-300 ${endorsementTab === tab
+                          ? 'bg-gold/20 text-gold-light border border-gold'
+                          : 'bg-transparent text-gray-400 border border-white/20 hover:border-white/50 hover:text-white'
+                          }`}
+                      >
+                        {(t as any).endorsement?.[label]}
+                      </button>
+                    ))}
+                  </div>
+
+                  {endorsementTab === 'reviews' ? <ReviewList lang={lang} /> : (<>
                   {/* Martin Taylor Card */}
                 <div className="relative p-8 md:p-10 rounded-2xl border border-gold/20 bg-gradient-to-br from-gold/5 via-dark-lighter to-dark-lighter backdrop-blur-sm overflow-hidden group hover:border-gold/40 transition-all duration-500 mb-8">
                   <div className="absolute top-4 right-6 text-gold/10 text-8xl font-serif select-none leading-none">"</div>
@@ -605,6 +627,8 @@ function MainContent() {
                       </div>
                     </div>
                   </div>
+
+                  </>)}
 
                 </motion.div>
               </div>
