@@ -1321,7 +1321,10 @@
     "pod3": "EP125 LAで夢を追う！ABCニュースも認めたジャズの実力！",
     "pod3Date": "2025-08-11",
     "pod3Source": "跳脫Do式圈",
-    "listenNow": "今すぐ聴く"
+    "listenNow": "今すぐ聴く",
+    "jp1": "ラジオ日本『MUSIC DELIGHT』Ponponインタビュー（DJ：岡村有里子）",
+    "jp1Date": "2026-11-11",
+    "viewProgram": "番組紹介を見る"
   },
   "videos": {
     "title": "ビデオギャラリー",
@@ -1654,6 +1657,12 @@
       "year": "2026年10月",
       "title": "台北ジャズフェスティバルに初出演",
       "desc": "2026年10月10日、「台北ジャズフェスティバル」に初出演。自身のバンド Ponpon Quintet を率いての初めての台湾公演となった。台北流行音楽センター屋外のメインステージ（Jazz Right Stage）でその夜のトリを務め、会場は台湾発のジャズの新星をひと目見ようと詰めかけた観客で埋め尽くされた。<a href=\"https://www.youtube.com/watch?v=Zi_9KKCTmKY\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-gold hover:text-gold-light hover:underline transition-colors whitespace-nowrap ml-1\">➜ 公演映像を見る</a> <a href=\"https://www.youtube.com/watch?v=btu_t-ghn0M\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-gold hover:text-gold-light hover:underline transition-colors whitespace-nowrap ml-1\">➜ アンコール〈How High The Moon〉を見る</a>",
+      "category": "first"
+    },
+    {
+      "year": "2026年12月",
+      "title": "日本の雑誌インタビューに初登場",
+      "desc": "日本のギター誌『YOUNG GUITAR』2027年1月号にPonponの独占インタビューが掲載されました。2026年10月のアジアツアー日本公演期間中に受けた3本の取材の一つで、ほかはラジオ日本『MUSIC DELIGHT』と、ポッドキャスト『すべての道はジャズに通ず。』の映像インタビューです。 [HOVER_IMG:➜ 掲載号の紹介|/young-guitar-2027-01.jpg|https://www.shinko-music.co.jp/item/pid2088372701/|画像：YOUNG GUITAR（シンコーミュージック）] <a href=\"https://news.radiko.jp/article/station/JORF/141074/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-gold hover:text-gold-light hover:underline transition-colors whitespace-nowrap ml-1\">➜ 番組の紹介</a> <a href=\"https://www.youtube.com/watch?v=lyte6lzkkBo\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-gold hover:text-gold-light hover:underline transition-colors whitespace-nowrap ml-1\">➜ インタビュー映像を見る</a>",
       "category": "first"
     },
     {

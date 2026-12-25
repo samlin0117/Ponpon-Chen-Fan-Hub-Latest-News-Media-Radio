@@ -1321,7 +1321,10 @@
     "pod3": "EP125 Chasing Dreams in LA! Even ABC News Saw Her Jazz Talent!",
     "pod3Date": "2025-08-11",
     "pod3Source": "跳脫Do式圈 (The DoDo Men)",
-    "listenNow": "Listen Now"
+    "listenNow": "Listen Now",
+    "jp1": "Radio Nippon \"MUSIC DELIGHT\": Interview with Ponpon (DJ: Yuriko Okamura)",
+    "jp1Date": "2026-11-11",
+    "viewProgram": "About the show"
   },
   "videos": {
     "title": "Video Gallery",
@@ -1654,6 +1657,12 @@
       "year": "October 2026",
       "title": "First Appearance at the Taipei Jazz Festival",
       "desc": "On October 10, 2026, Ponpon made her debut at the Taipei Jazz Festival, also her first show in Taiwan leading her own band, Ponpon Quintet. Closing the night on the Jazz Right Stage at the Taipei Music Center's outdoor plaza, she drew a packed crowd eager to catch this rising jazz star from Taiwan.<a href=\"https://www.youtube.com/watch?v=Zi_9KKCTmKY\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-gold hover:text-gold-light hover:underline transition-colors whitespace-nowrap ml-1\">➜ Watch the performance</a> <a href=\"https://www.youtube.com/watch?v=btu_t-ghn0M\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-gold hover:text-gold-light hover:underline transition-colors whitespace-nowrap ml-1\">➜ Watch the encore, \"How High The Moon\"</a>",
+      "category": "first"
+    },
+    {
+      "year": "December 2026",
+      "title": "First Interview in a Japanese Magazine",
+      "desc": "The Japanese guitar magazine <em>YOUNG GUITAR</em> ran an exclusive interview with Ponpon in its January 2027 issue. It was one of three interviews she gave during the Japan leg of her Asia tour in October 2026, along with Radio Nippon's <em>MUSIC DELIGHT</em> and a video interview for the podcast <em>すべての道はジャズに通ず。</em> [HOVER_IMG:➜ About the issue|/young-guitar-2027-01.jpg|https://www.shinko-music.co.jp/item/pid2088372701/|Image: YOUNG GUITAR (Shinko Music)] <a href=\"https://news.radiko.jp/article/station/JORF/141074/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-gold hover:text-gold-light hover:underline transition-colors whitespace-nowrap ml-1\">➜ About the radio show</a> <a href=\"https://www.youtube.com/watch?v=lyte6lzkkBo\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-gold hover:text-gold-light hover:underline transition-colors whitespace-nowrap ml-1\">➜ Watch the video interview</a>",
       "category": "first"
     },
     {

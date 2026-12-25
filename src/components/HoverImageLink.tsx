@@ -16,11 +16,11 @@ interface HoverImageLinkProps {
   index: number;
 }
 
-const SourceBadge: FC<{ label: string; instagram: boolean }> = ({ label, instagram }) => (
+const SourceBadge: FC<{ label: string; instagram: boolean; facebook: boolean }> = ({ label, instagram, facebook }) => (
   <span className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[10px] text-white/90 whitespace-nowrap bg-black/70 px-2.5 py-1.5 rounded-full backdrop-blur-md inline-flex items-center gap-1.5">
     {instagram ? (
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-instagram w-3 h-3"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg>
-    ) : (
+    ) : facebook && (
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-facebook w-3 h-3"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
     )}
     <span>{label}</span>
@@ -39,6 +39,15 @@ export const HoverImageLink: FC<HoverImageLinkProps> = ({ text, url, linkUrl, ph
 
   const hasImage = url && url.trim() !== '';
   const isInstagram = linkUrl.includes('instagram.com');
+  const isFacebook = linkUrl.includes('facebook.com');
+  // 來源不是 FB / IG 的圖（例如雜誌內頁）：點一下在站內看大圖，圖下方附來源網址
+  const isLightbox = Boolean(hasImage) && !isInstagram && !isFacebook;
+  const [isZoomed, setIsZoomed] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (isZoomed && !dialogRef.current?.open) dialogRef.current?.showModal();
+  }, [isZoomed]);
 
   useEffect(() => {
     setCanHover(window.matchMedia('(hover: hover) and (pointer: fine)').matches);
@@ -54,6 +63,7 @@ export const HoverImageLink: FC<HoverImageLinkProps> = ({ text, url, linkUrl, ph
   }, [isOpenMobile]);
 
   return (
+    <>
     <a
       ref={anchorRef}
       href={linkUrl}
@@ -63,6 +73,14 @@ export const HoverImageLink: FC<HoverImageLinkProps> = ({ text, url, linkUrl, ph
       onMouseEnter={() => canHover && setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={(e) => {
+        if (isLightbox) {
+          // Ctrl / ⌘ / Shift 點擊照常開來源頁
+          if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+          e.preventDefault();
+          setIsHovered(false);
+          setIsZoomed(true);
+          return;
+        }
         // No hover pointer → tap opens the preview instead of navigating.
         if (!canHover && hasImage && !isOpenMobile) {
           e.preventDefault();
@@ -86,7 +104,7 @@ export const HoverImageLink: FC<HoverImageLinkProps> = ({ text, url, linkUrl, ph
                 {label.broken}<br /><span className="text-xs text-gray-500">{label.expires}</span>
               </span>
             )}
-            <SourceBadge label={photoSourceLabel} instagram={isInstagram} />
+            <SourceBadge label={photoSourceLabel} instagram={isInstagram} facebook={isFacebook} />
           </span>
         </span>
       )}
@@ -120,7 +138,7 @@ export const HoverImageLink: FC<HoverImageLinkProps> = ({ text, url, linkUrl, ph
                   {label.broken}<br /><span className="text-xs text-gray-500">{label.expires}</span>
                 </span>
               )}
-              <SourceBadge label={photoSourceLabel} instagram={isInstagram} />
+              <SourceBadge label={photoSourceLabel} instagram={isInstagram} facebook={isFacebook} />
             </a>
             <button
               type="button"
@@ -145,6 +163,46 @@ export const HoverImageLink: FC<HoverImageLinkProps> = ({ text, url, linkUrl, ph
         anchorRef.current?.closest('dialog') ?? document.body
       )}
     </a>
+
+    {/* 大圖放在 <a> 外面，裡面的點擊才不會再觸發上面的 onClick */}
+    {isZoomed && createPortal(
+      <dialog
+        ref={dialogRef}
+        {...{ closedby: 'any' }}
+        aria-label={photoSourceLabel}
+        onClose={() => setIsZoomed(false)}
+        onClick={(e) => {
+          // 不支援 closedby 的瀏覽器（Safari）：點到背景就關閉
+          const d = e.currentTarget;
+          if ('closedBy' in HTMLDialogElement.prototype || e.target !== d) return;
+          const r = d.getBoundingClientRect();
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+        }}
+        className="m-auto w-[min(96vw,1393px,calc((92vh-5rem)*1.777))] max-w-none p-0 rounded-xl overflow-hidden bg-[#1a1a1a] border border-white/10 shadow-2xl backdrop:bg-black/85"
+      >
+        {/* 點圖開原始檔，手機可以放大看內文 */}
+        <a href={url} target="_blank" rel="noopener noreferrer" className="block cursor-zoom-in">
+          <img src={url} alt={photoSourceLabel} className="w-full h-auto block" />
+        </a>
+        <div className="flex items-center justify-between gap-4 px-4 py-3 text-left">
+          <p className="text-xs text-gray-300 leading-relaxed min-w-0">
+            {photoSourceLabel}
+            <a href={linkUrl} target="_blank" rel="noopener noreferrer" className="block text-gold underline break-all">{linkUrl}</a>
+          </p>
+          <button
+            type="button"
+            // 打開時焦點放在這顆，不要落在圖或網址上
+            ref={(el) => el?.setAttribute('autofocus', '')}
+            onClick={() => dialogRef.current?.close()}
+            className="shrink-0 text-xs text-white border border-white/20 rounded-full px-4 py-2 hover:border-gold"
+          >
+            {label.close}
+          </button>
+        </div>
+      </dialog>,
+      anchorRef.current?.closest('dialog') ?? document.body
+    )}
+    </>
   );
 };
 

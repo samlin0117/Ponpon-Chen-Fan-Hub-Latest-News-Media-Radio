@@ -1321,7 +1321,10 @@
     "pod3": "EP125 休學勇闖洛杉磯追夢！連 ABC News 都看到她的爵士實力！",
     "pod3Date": "2025-08-11",
     "pod3Source": "跳脫Do式圈",
-    "listenNow": "點擊前往收聽"
+    "listenNow": "點擊前往收聽",
+    "jp1": "RADIO NIPPON（ラジオ日本）《MUSIC DELIGHT》專訪 Ponpon（DJ：岡村有里子）",
+    "jp1Date": "2026-11-11",
+    "viewProgram": "查看節目介紹"
   },
   "videos": {
     "title": "影音專區",
@@ -1654,6 +1657,12 @@
       "year": "2026年10月",
       "title": "首度登上臺北爵士音樂節",
       "desc": "2026年10月10日，Ponpon 首度登上「臺北爵士音樂節」，這也是她第一次帶著自己的樂團 Ponpon Quintet 返台演出。當晚她在臺北流行音樂中心戶外主舞台 (Jazz Right Stage) 擔任壓軸，台下擠滿聽眾，爭相一睹這位來自臺灣的爵士明日之星風采。<a href=\"https://www.youtube.com/watch?v=Zi_9KKCTmKY\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-gold hover:text-gold-light hover:underline transition-colors whitespace-nowrap ml-1\">➜ 觀看演出影片</a> <a href=\"https://www.youtube.com/watch?v=btu_t-ghn0M\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-gold hover:text-gold-light hover:underline transition-colors whitespace-nowrap ml-1\">➜ 觀看安可曲〈How High The Moon〉</a>",
+      "category": "first"
+    },
+    {
+      "year": "2026年12月",
+      "title": "首次登上日本雜誌專訪",
+      "desc": "日本吉他雜誌《YOUNG GUITAR》2027年1月號刊出 Ponpon 的獨家專訪。這是她在 2026年10月亞洲巡演日本站期間接受的三個訪問之一，另外兩個是 RADIO NIPPON（ラジオ日本）廣播節目《MUSIC DELIGHT》，以及 Podcast《すべての道はジャズに通ず。》的影片訪談。 [HOVER_IMG:➜ 雜誌介紹|/young-guitar-2027-01.jpg|https://www.shinko-music.co.jp/item/pid2088372701/|圖片來源：YOUNG GUITAR（Shinko Music）] <a href=\"https://news.radiko.jp/article/station/JORF/141074/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-gold hover:text-gold-light hover:underline transition-colors whitespace-nowrap ml-1\">➜ 廣播節目介紹</a> <a href=\"https://www.youtube.com/watch?v=lyte6lzkkBo\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-gold hover:text-gold-light hover:underline transition-colors whitespace-nowrap ml-1\">➜ 觀看影片訪談</a>",
       "category": "first"
     },
     {
