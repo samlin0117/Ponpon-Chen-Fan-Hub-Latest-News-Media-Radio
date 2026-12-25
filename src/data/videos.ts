@@ -622,7 +622,7 @@ const allVideos: VideoInfo[] = [
     "id": "v-5_Z4G6ar7d4",
     "platform": "youtube",
     "category": "p1",
-    "title": "陳芃瑄 [周休六日]￼",
+    "title": "陳芃瑄 [周休六日]",
     "date": "2022-02-02",
     "embedUrl": "5_Z4G6ar7d4",
     "thumbnailUrl": "https://i.ytimg.com/vi/5_Z4G6ar7d4/hqdefault.jpg",

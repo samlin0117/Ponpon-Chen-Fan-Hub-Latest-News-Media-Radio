@@ -375,11 +375,11 @@ export default function VideoCard({ video }: { video: VideoInfo; key?: any }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="absolute top-4 left-4 md:top-8 md:left-8 p-3 bg-white/5 hover:bg-gold/20 hover:text-gold rounded-full text-white/70 hover:text-white transition-all cursor-pointer z-[10000] focus:outline-none flex items-center gap-2 group backdrop-blur-md"
-                aria-label="Open original video"
-                title="前往原網站觀看"
+                aria-label={lang === 'en' ? 'Watch on the original site' : lang === 'ja' ? '元のサイトで見る' : '前往原網站觀看'}
+                title={lang === 'en' ? 'Watch on the original site' : lang === 'ja' ? '元のサイトで見る' : '前往原網站觀看'}
               >
                 <ExternalLink className="w-6 h-6 md:w-7 md:h-7" />
-                <span className="hidden md:inline text-sm font-medium pr-2 whitespace-nowrap">在原網站觀看</span>
+                <span className="hidden md:inline text-sm font-medium pr-2 whitespace-nowrap">{lang === 'en' ? 'Original site' : lang === 'ja' ? '元のサイトで見る' : '在原網站觀看'}</span>
               </a>
             );
           })()}

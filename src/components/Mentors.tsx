@@ -208,7 +208,7 @@ const Mentors = () => {
                   {mentor.shortDesc}
                 </p>
                 <div className="mt-6 flex items-center text-gold/70 text-sm font-medium group-hover:text-gold transition-colors">
-                  閱讀更多 <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                  {lang === 'en' ? 'Read more' : lang === 'ja' ? '続きを読む' : '閱讀更多'} <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
                 </div>
               </motion.button>
             ))}
@@ -293,7 +293,7 @@ const Mentors = () => {
                     <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-bl-full -mr-8 -mt-8 pointer-events-none transition-transform group-hover:scale-110 duration-700"></div>
                     <div className="relative z-10">
                       <h4 className="text-gold font-serif text-xl mb-4 flex items-center gap-2">
-                        關於 {selectedMentor.name}
+                        {lang === 'en' ? `About ${selectedMentor.name}` : lang === 'ja' ? `${selectedMentor.name}について` : `關於 ${selectedMentor.name}`}
                       </h4>
                       <p className="text-gray-300 font-light leading-relaxed mb-6">
                         {renderContentWithHoverImage(selectedMentor.intro.bio)}
@@ -301,7 +301,7 @@ const Mentors = () => {
                       {selectedMentor.intro.classicSongs && (
                         <div>
                           <h5 className="text-xs font-mono text-gold-light tracking-widest uppercase mb-3 flex items-center gap-2">
-                            <span className="w-4 h-px bg-gold/50"></span> {selectedMentor.intro.songListLabel || '經典必聽'} <span className="w-4 h-px bg-gold/50"></span>
+                            <span className="w-4 h-px bg-gold/50"></span> {selectedMentor.intro.songListLabel || (lang === 'en' ? 'Essential Listening' : lang === 'ja' ? '必聴曲' : '經典必聽')} <span className="w-4 h-px bg-gold/50"></span>
                           </h5>
                           <div className="flex flex-col gap-2.5">
                             {selectedMentor.intro.classicSongs.map((song: any, idx: number) => (

@@ -94,7 +94,7 @@ export default function VideoGroupCard({ name, videos }: { name: string; videos:
                 <p className="text-gray-400 font-light flex items-center justify-center gap-4">
                   <span className="flex items-center"><Calendar className="w-4 h-4 mr-2" /> {date}</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-gray-600"></span>
-                  <span>{videos.length} 首現場演出影片</span>
+                  <span>{lang === 'en' ? `${videos.length} live performance video${videos.length === 1 ? '' : 's'}` : lang === 'ja' ? `ライブ映像 ${videos.length}本` : `${videos.length} 首現場演出影片`}</span>
                 </p>
               </div>
 

@@ -1,5 +1,12 @@
 import { useState, useEffect, useRef, type ReactNode, type FC } from 'react';
 import { createPortal } from 'react-dom';
+import { useTranslation } from '../hooks/useTranslation';
+
+const PREVIEW_TEXT = {
+  zh: { broken: '照片預覽已失效', expires: '(FB圖床網址有時效限制)', close: '關閉預覽', ig: '在 IG 查看原文', fb: '在 FB 查看原文' },
+  en: { broken: 'Photo preview unavailable', expires: '(Facebook image links expire)', close: 'Close preview', ig: 'View on Instagram', fb: 'View on Facebook' },
+  ja: { broken: '写真をプレビューできません', expires: '（FBの画像リンクには有効期限があります）', close: 'プレビューを閉じる', ig: 'Instagramで元の投稿を見る', fb: 'Facebookで元の投稿を見る' },
+};
 
 interface HoverImageLinkProps {
   text: string;
@@ -21,6 +28,8 @@ const SourceBadge: FC<{ label: string; instagram: boolean }> = ({ label, instagr
 );
 
 export const HoverImageLink: FC<HoverImageLinkProps> = ({ text, url, linkUrl, photoSourceLabel, index }) => {
+  const { lang } = useTranslation();
+  const label = PREVIEW_TEXT[lang as keyof typeof PREVIEW_TEXT] ?? PREVIEW_TEXT.zh;
   const [isOpenMobile, setIsOpenMobile] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [imgError, setImgError] = useState(false);
@@ -74,7 +83,7 @@ export const HoverImageLink: FC<HoverImageLinkProps> = ({ text, url, linkUrl, ph
               <img loading="lazy" src={url} alt="" className="w-full h-auto object-cover block" onError={() => setImgError(true)} />
             ) : (
               <span className="text-gray-400 text-sm text-center p-6 mb-6 block">
-                照片預覽已失效<br /><span className="text-xs text-gray-500">(FB圖床網址有時效限制)</span>
+                {label.broken}<br /><span className="text-xs text-gray-500">{label.expires}</span>
               </span>
             )}
             <SourceBadge label={photoSourceLabel} instagram={isInstagram} />
@@ -93,7 +102,7 @@ export const HoverImageLink: FC<HoverImageLinkProps> = ({ text, url, linkUrl, ph
         <>
           <button
             type="button"
-            aria-label="關閉預覽"
+            aria-label={label.close}
             onClick={() => setIsOpenMobile(false)}
             className="fixed inset-0 z-[110] bg-black/20 cursor-default"
           />
@@ -108,14 +117,14 @@ export const HoverImageLink: FC<HoverImageLinkProps> = ({ text, url, linkUrl, ph
                 <img loading="lazy" src={url} alt="" className="w-full h-auto object-cover block" onError={() => setImgError(true)} />
               ) : (
                 <span className="block text-gray-400 text-sm text-center p-6">
-                  照片預覽已失效<br /><span className="text-xs text-gray-500">(FB圖床網址有時效限制)</span>
+                  {label.broken}<br /><span className="text-xs text-gray-500">{label.expires}</span>
                 </span>
               )}
               <SourceBadge label={photoSourceLabel} instagram={isInstagram} />
             </a>
             <button
               type="button"
-              aria-label="關閉預覽"
+              aria-label={label.close}
               onClick={() => setIsOpenMobile(false)}
               className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-black border border-white/20 text-white flex items-center justify-center shadow-lg"
             >
@@ -127,7 +136,7 @@ export const HoverImageLink: FC<HoverImageLinkProps> = ({ text, url, linkUrl, ph
               rel="noopener noreferrer"
               className="mt-3 flex items-center justify-center gap-1.5 text-xs text-white bg-black/80 active:bg-black border border-white/15 py-2.5 rounded-full backdrop-blur-md"
             >
-              {isInstagram ? '在 IG 查看原文' : '在 FB 查看原文'}
+              {isInstagram ? label.ig : label.fb}
               <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 7h10v10M7 17 17 7" /></svg>
             </a>
           </div>
