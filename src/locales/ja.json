@@ -571,7 +571,7 @@
     "article11Desc": "台北シティ科技大学が「2015 City Star」オーディションを開催。台湾全土から情熱的な学生が歌とダンスのスキルを披露しました。600人の若者が参加する激戦の中、Ponponは見事2位を獲得しました。",
     "source11": "自由時報",
     "article12": "2026-09-28 Jazz Guitar Today インタビュー：台北出身・LA在住のシンガー兼ギタリスト Ponpon (原文：英語)",
-    "article12Desc": "ジャズギター専門メディア Jazz Guitar Today による Ponpon のインタビュー。George Benson に憧れて 2021 年にギターを始めたきっかけ、影響を受けた3枚のジャズギター・アルバム、ABC「World News Polka」誕生の経緯、恩師 Frank Vignola、そして Gibson ES-175 と ES-339 にまつわるエピソードを語っています。",
+    "article12Desc": "ジャズギター専門メディア Jazz Guitar Today による Ponpon のインタビュー。George Benson に憧れて 2021 年にエレキギターを始めたきっかけ、影響を受けた3枚のジャズギター・アルバム、ABC「World News Polka」誕生の経緯、恩師 Frank Vignola、そして Gibson ES-175 と ES-339 にまつわるエピソードを語っています。",
     "source13": "Party Star Media",
     "article13": "2026-10-06 『聲林之王2』の挑戦者から国際ジャズシーンへ　Ponpon（陳芃瑄）が「2026 台北ジャズフェスティバル」で初の凱旋公演 (原文：中国語)",
     "article13Desc": "10月9日〜11日開催の「2026 台北ジャズフェスティバル」に出演する Ponpon が、初めて自身のバンドを率いて台湾で演奏します。インタビューでは、『聲林之王2』でヨガ・リン（林宥嘉）がくれた「二度目のチャンス」、デヴィッド・タオ（陶喆）の「若さこそが財産」という言葉、George Benson に言われた「自分の音を見つけなさい」、ABC News からの依頼を詐欺メールと勘違いしかけたエピソードを語り、10月13日の河岸留言西門紅樓での初の台北単独公演についても紹介しています。",
@@ -986,7 +986,7 @@
           "金"
         ],
         "correctAnswer": 1,
-        "explanation": "多くのステージで鮮やかな赤のドレスを着ていることから、赤色が好きであることがわかります。"
+        "explanation": "16～17歳頃、弾き語りの最後の一問一答で、Ponpon本人が好きな色は赤だと答えています。"
       },
       {
         "id": 35,
@@ -1646,8 +1646,8 @@
     },
     {
       "year": "2026年8月",
-      "title": "初の全編英語による公開インタビュー",
-      "desc": "Gibsonの2026年8月のArtist Spotlightアーティストとして、初めて全編英語による公開インタビューを受け、ジャズとの出会い、George Bensonから受けた影響、愛用するGibsonギター、そして今後の音楽活動について語った。<a href=\"https://www.youtube.com/watch?v=VeCMKd4rd6w\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-gold hover:text-gold-light hover:underline transition-colors whitespace-nowrap ml-1\">➜ インタビュー映像を見る</a>",
+      "title": "初の全編英語による公開動画インタビュー",
+      "desc": "Gibsonの2026年8月のArtist Spotlightアーティストとして、初めて全編英語による公開動画インタビューを受け、ジャズとの出会い、George Bensonから受けた影響、愛用するGibsonギター、そして今後の音楽活動について語った。<a href=\"https://www.youtube.com/watch?v=VeCMKd4rd6w\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-gold hover:text-gold-light hover:underline transition-colors whitespace-nowrap ml-1\">➜ インタビュー映像を見る</a>",
       "category": "first"
     },
     {

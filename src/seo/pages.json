@@ -57,15 +57,15 @@
     "/news": {
       "zh": {
         "title": "新聞報導與媒體收錄｜Ponpon Chen (陳芃瑄) 粉絲典藏館",
-        "description": "Ponpon Chen (陳芃瑄) 的新聞媒體報導彙整，收錄中央社、ABC News 等國內外媒體對這位台灣爵士歌手的專題報導。"
+        "description": "Ponpon Chen (陳芃瑄) 的新聞媒體報導彙整，收錄中央社、自由時報、Taipei Times 等國內外媒體對這位台灣爵士歌手的專題報導。"
       },
       "en": {
         "title": "News & Press Coverage｜Ponpon Chen Fan Hub & Archive",
-        "description": "Press coverage of Taiwanese jazz singer Ponpon Chen, including features from Focus Taiwan, ABC News, and other outlets at home and abroad."
+        "description": "Press coverage of Taiwanese jazz singer Ponpon Chen, including features from the Central News Agency, Liberty Times, Taipei Times, and other outlets at home and abroad."
       },
       "ja": {
         "title": "ニュース・メディア掲載｜Ponpon Chen (陳芃瑄)",
-        "description": "台湾のジャズ歌手Ponpon Chen (陳芃瑄) に関するニュースやメディア掲載を紹介。中央社、ABC Newsなど国内外の報道を収録しています。"
+        "description": "台湾のジャズ歌手Ponpon Chen (陳芃瑄) に関するニュースやメディア掲載を紹介。中央社、自由時報、Taipei Timesなど国内外の報道を収録しています。"
       }
     },
     "/interview": {
